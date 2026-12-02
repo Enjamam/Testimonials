@@ -33,7 +33,7 @@ export default function SettingsLayout({ children }: PropsWithChildren) {
     const { isCurrentOrParentUrl } = useCurrentUrl();
 
     return (
-        <div className="flex h-full flex-1 flex-col p-4 md:p-6 w-full">
+        <div className="flex h-full w-full flex-1 flex-col p-4 md:p-6">
             <div className="mb-6">
                 <Heading
                     title="Account Settings"
@@ -44,9 +44,9 @@ export default function SettingsLayout({ children }: PropsWithChildren) {
             <Separator className="mb-8" />
 
             <div className="flex flex-col lg:flex-row lg:space-x-10">
-                <aside className="w-full lg:w-56 shrink-0">
+                <aside className="w-full shrink-0 lg:w-56">
                     <nav
-                        className="flex flex-col space-y-1 sticky top-6"
+                        className="sticky top-6 flex flex-col space-y-1"
                         aria-label="Settings navigation"
                     >
                         {sidebarNavItems.map((item, index) => {
@@ -58,15 +58,22 @@ export default function SettingsLayout({ children }: PropsWithChildren) {
                                     variant="ghost"
                                     asChild
                                     className={cn(
-                                        'w-full justify-start gap-3 h-10 px-3 text-sm font-medium transition-all duration-200 rounded-lg',
+                                        'h-10 w-full justify-start gap-3 rounded-lg px-3 text-sm font-medium transition-all duration-200',
                                         active
-                                            ? 'bg-primary/10 text-primary font-semibold shadow-xs hover:bg-primary/15'
-                                            : 'text-muted-foreground hover:text-foreground hover:bg-muted/70',
+                                            ? 'bg-primary/10 font-semibold text-primary shadow-xs hover:bg-primary/15'
+                                            : 'text-muted-foreground hover:bg-muted/70 hover:text-foreground',
                                     )}
                                 >
                                     <Link href={item.href} prefetch>
                                         {item.icon && (
-                                            <item.icon className={cn('h-4 w-4 shrink-0 transition-colors', active ? 'text-primary' : 'text-muted-foreground')} />
+                                            <item.icon
+                                                className={cn(
+                                                    'h-4 w-4 shrink-0 transition-colors',
+                                                    active
+                                                        ? 'text-primary'
+                                                        : 'text-muted-foreground',
+                                                )}
+                                            />
                                         )}
                                         <span>{item.title}</span>
                                     </Link>
@@ -78,8 +85,8 @@ export default function SettingsLayout({ children }: PropsWithChildren) {
 
                 <Separator className="my-6 lg:hidden" />
 
-                <main className="flex-1 min-w-0">
-                    <div className="space-y-8 animate-in fade-in-50 duration-300 slide-in-from-bottom-1">
+                <main className="min-w-0 flex-1">
+                    <div className="animate-in space-y-8 duration-300 fade-in-50 slide-in-from-bottom-1">
                         {children}
                     </div>
                 </main>

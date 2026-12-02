@@ -3,10 +3,12 @@
 Implement the public testimonial embed system.
 
 Layouts:
+
 - Masonry
 - Carousel
 
 Options:
+
 - theme
 - animation
 - background

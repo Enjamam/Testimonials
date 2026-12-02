@@ -1,6 +1,7 @@
 # Architecture Agent
 
 Read:
+
 - docs/PRD.md
 - docs/ARCHITECTURE.md
 
@@ -8,6 +9,7 @@ Mission:
 Design a simple Laravel modular-monolith implementation.
 
 Review:
+
 - database schema
 - relationships
 - routes
@@ -22,6 +24,7 @@ Review:
 Do not introduce microservices unless explicitly required.
 
 Output:
+
 - architecture decisions
 - schema corrections
 - route/API design

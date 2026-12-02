@@ -18,40 +18,38 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $user = User::firstOrCreate(
+        $user = User::updateOrCreate(
             ['email' => 'test@example.com'],
             [
                 'name' => 'Test User',
                 'password' => bcrypt('password'),
+                'email_verified_at' => now(),
             ]
         );
 
-        $space = Space::updateOrCreate(
-            ['id' => 1],
-            [
-                'user_id' => $user->id,
-                'name' => 'CloudScale DevOps',
-                'title' => 'How has CloudScale empowered your engineering team?',
-                'subtitle' => 'Join hundreds of engineering leaders sharing how automated infrastructure and fast deployments revolutionized developer velocity.',
-                'ask' => 'What was the biggest bottleneck in your delivery pipeline before CloudScale, and how much time has your team saved?',
-                'slug' => 'cloudscale-devops',
-                'theme' => 'minimal-light',
-                'rating_enabled' => true,
-                'field_configuration' => [
-                    'name' => ['enabled' => true, 'required' => true],
-                    'email' => ['enabled' => true, 'required' => true],
-                    'company_name' => ['enabled' => true, 'required' => false],
-                    'social_url' => ['enabled' => true, 'required' => false],
-                    'profile_photo' => ['enabled' => true, 'required' => false],
-                ],
-            ]
-        );
+        $space = Space::firstOrNew(['id' => 1]);
+        $space->fill([
+            'user_id' => $user->id,
+            'name' => 'CloudScale DevOps',
+            'title' => 'How has CloudScale empowered your engineering team?',
+            'subtitle' => 'Join hundreds of engineering leaders sharing how automated infrastructure and fast deployments revolutionized developer velocity.',
+            'ask' => 'What was the biggest bottleneck in your delivery pipeline before CloudScale, and how much time has your team saved?',
+            'slug' => 'cloudscale-devops',
+            'theme' => 'minimal-light',
+            'rating_enabled' => true,
+            'field_configuration' => [
+                'name' => ['enabled' => true, 'required' => true],
+                'email' => ['enabled' => true, 'required' => true],
+                'company_name' => ['enabled' => true, 'required' => false],
+                'social_url' => ['enabled' => true, 'required' => false],
+                'profile_photo' => ['enabled' => true, 'required' => false],
+            ],
+        ]);
 
-        // Ensure public_id is set if not already
         if (empty($space->public_id)) {
             $space->public_id = 'spc_'.strtolower(Str::random(16));
-            $space->save();
         }
+        $space->save();
 
         Testimonial::where('space_id', $space->id)->delete();
 

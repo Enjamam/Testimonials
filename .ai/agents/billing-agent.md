@@ -3,6 +3,7 @@
 Implement Stripe + Laravel Cashier.
 
 Requirements:
+
 - Free/Pro plans
 - Checkout
 - server-side subscription verification
@@ -13,6 +14,7 @@ Requirements:
 - payment failure state
 
 Events:
+
 - checkout.session.completed
 - customer.subscription.created
 - customer.subscription.updated

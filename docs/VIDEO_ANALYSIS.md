@@ -14,7 +14,7 @@ The video does not show the complete coding implementation. It mainly demonstrat
 
 ## 2. Product requested in the video
 
-The requested product is a minimal testimonial-collection SaaS resembling the *concept* of Testimonial.to.
+The requested product is a minimal testimonial-collection SaaS resembling the _concept_ of Testimonial.to.
 
 Core idea:
 

@@ -3,6 +3,7 @@
 Perform a security review of the implemented application.
 
 Focus:
+
 - IDOR
 - authorization
 - XSS
@@ -19,6 +20,7 @@ Focus:
 Fix issues where safe to do so.
 
 For every finding state:
+
 - severity
 - impact
 - evidence

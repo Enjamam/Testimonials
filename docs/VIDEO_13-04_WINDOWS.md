@@ -157,16 +157,16 @@ http://testimonials.test
 
 ## Command translation
 
-| macOS video | Windows |
-|---|---|
-| `cd ~/Sites` | `cd $HOME\Herd` |
+| macOS video               | Windows                      |
+| ------------------------- | ---------------------------- |
+| `cd ~/Sites`              | `cd $HOME\Herd`              |
 | `cd ~/Sites/testimonials` | `cd $HOME\Herd\testimonials` |
-| `open .` | `code .` |
-| `ls` | `Get-ChildItem` |
-| `pwd` | `Get-Location` |
-| `cp` | `Copy-Item` |
-| `rm` | `Remove-Item` |
-| `Cmd` | `Ctrl` |
+| `open .`                  | `code .`                     |
+| `ls`                      | `Get-ChildItem`              |
+| `pwd`                     | `Get-Location`               |
+| `cp`                      | `Copy-Item`                  |
+| `rm`                      | `Remove-Item`                |
+| `Cmd`                     | `Ctrl`                       |
 
 Laravel commands themselves are generally the same on Windows:
 

@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\User;
 use Carbon\Carbon;
+use Laravel\Cashier\Subscription;
 
 class BillingService
 {
@@ -187,20 +188,24 @@ class BillingService
                 }
 
                 $trialEndsAt = $data->trial_end ? Carbon::createFromTimestamp($data->trial_end) : null;
-                $endsAt = $data->cancel_at_period_end && $data->current_period_end
-                    ? Carbon::createFromTimestamp($data->current_period_end)
+                $endsAt = $data->cancel_at_period_end
+                    ? Carbon::createFromTimestamp($firstItem->current_period_end)
                     : ($data->ended_at ? Carbon::createFromTimestamp($data->ended_at) : null);
 
-                $subscription = $user->subscriptions()->updateOrCreate([
-                    'stripe_id' => $data->id,
-                ], [
-                    'type' => $data->metadata->type ?? $data->metadata->name ?? 'default',
-                    'stripe_status' => $data->status,
-                    'stripe_price' => $firstItem->price->id,
-                    'quantity' => $firstItem->quantity ?? 1,
-                    'trial_ends_at' => $trialEndsAt,
-                    'ends_at' => $endsAt,
-                ]);
+                $subscription = Subscription::query()
+                    ->whereBelongsTo($user, 'user')
+                    ->updateOrCreate(
+                        ['stripe_id' => $data->id],
+                        [
+                            $user->getForeignKey() => $user->getKey(),
+                            'type' => $data->metadata->type ?? $data->metadata->name ?? 'default',
+                            'stripe_status' => $data->status,
+                            'stripe_price' => $firstItem->price->id,
+                            'quantity' => $firstItem->quantity ?? 1,
+                            'trial_ends_at' => $trialEndsAt,
+                            'ends_at' => $endsAt,
+                        ],
+                    );
 
                 foreach ($data->items->data as $item) {
                     $subscription->items()->updateOrCreate([

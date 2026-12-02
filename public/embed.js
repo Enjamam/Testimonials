@@ -17,10 +17,12 @@
             }
         }
 
-        var scriptTag = document.currentScript || (function() {
-            var scripts = document.getElementsByTagName('script');
-            return scripts[scripts.length - 1];
-        })();
+        var scriptTag =
+            document.currentScript ||
+            (function () {
+                var scripts = document.getElementsByTagName('script');
+                return scripts[scripts.length - 1];
+            })();
 
         var baseUrl = '';
         if (scriptTag && scriptTag.src) {
@@ -53,12 +55,17 @@
             var query = params.length ? '?' + params.join('&') : '';
 
             var iframe = document.createElement('iframe');
-            iframe.src = (baseUrl || '') + '/embed/' + encodeURIComponent(spaceId) + query;
+            iframe.src =
+                (baseUrl || '') +
+                '/embed/' +
+                encodeURIComponent(spaceId) +
+                query;
             iframe.width = '100%';
             iframe.height = el.getAttribute('data-height') || '420';
             iframe.style.border = 'none';
             iframe.style.width = '100%';
-            iframe.style.minHeight = el.getAttribute('data-min-height') || '280px';
+            iframe.style.minHeight =
+                el.getAttribute('data-min-height') || '280px';
             iframe.style.overflow = 'hidden';
             iframe.style.background = 'transparent';
             iframe.style.backgroundColor = 'transparent';

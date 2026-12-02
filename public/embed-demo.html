@@ -1,291 +1,343 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" data-theme="dark">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Live Embed Demo & Verification — Testimonials</title>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="alternate icon" type="image/x-icon" href="/favicon.ico">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #059669;
-            --primary-hover: #10b981;
-        }
-
-        /* Dark Host Theme (Default) */
-        html[data-theme="dark"] {
-            --bg: #090d16;
-            --surface: #111827;
-            --surface-inner: #0f172a;
-            --border: #1f2937;
-            --border-subtle: #374151;
-            --text-main: #f9fafb;
-            --text-muted: #9ca3af;
-            --heading-gradient: linear-gradient(135deg, #ffffff 40%, #94a3b8 100%);
-            --badge-bg: rgba(16, 185, 129, 0.12);
-            --badge-border: rgba(16, 185, 129, 0.3);
-            --badge-text: #34d399;
-            --nav-bg: #1e293b;
-            --nav-border: #334155;
-            --nav-text: #e2e8f0;
-        }
-
-        /* Light Host Theme */
-        html[data-theme="light"] {
-            --bg: #f8fafc;
-            --surface: #ffffff;
-            --surface-inner: #f1f5f9;
-            --border: #e2e8f0;
-            --border-subtle: #cbd5e1;
-            --text-main: #0f172a;
-            --text-muted: #64748b;
-            --heading-gradient: linear-gradient(135deg, #0f172a 40%, #475569 100%);
-            --badge-bg: #ecfdf5;
-            --badge-border: #a7f3d0;
-            --badge-text: #059669;
-            --nav-bg: #ffffff;
-            --nav-border: #e2e8f0;
-            --nav-text: #334155;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-        body {
-            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background: var(--bg);
-            color: var(--text-main);
-            min-height: 100vh;
-            padding: 24px 16px 48px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            transition: background-color 0.3s ease, color 0.3s ease;
-        }
-        .container {
-            width: 100%;
-            max-width: 1140px;
-            margin: 0 auto;
-        }
-        .top-nav {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 28px;
-            padding-bottom: 18px;
-            border-bottom: 1px solid var(--border);
-        }
-        .brand-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            color: var(--text-main);
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 16px;
-        }
-        .brand-icon {
-            width: 32px;
-            height: 32px;
-            border-radius: 8px;
-            background: linear-gradient(135deg, #10b981, #0d9488);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #fff;
-            font-size: 16px;
-        }
-        .nav-actions {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .theme-toggle {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: var(--nav-bg);
-            color: var(--nav-text);
-            font-size: 12px;
-            font-weight: 600;
-            padding: 7px 14px;
-            border-radius: 8px;
-            border: 1px solid var(--nav-border);
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-        .theme-toggle:hover {
-            border-color: var(--primary);
-            color: var(--primary);
-        }
-        .back-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: var(--nav-bg);
-            color: var(--nav-text);
-            text-decoration: none;
-            font-size: 13px;
-            font-weight: 600;
-            padding: 7px 14px;
-            border-radius: 8px;
-            border: 1px solid var(--nav-border);
-            transition: all 0.2s ease;
-        }
-        .back-btn:hover {
-            border-color: var(--primary);
-            color: var(--primary);
-        }
-        .header {
-            text-align: center;
-            margin-bottom: 28px;
-        }
-        .badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 5px 12px;
-            border-radius: 9999px;
-            background: var(--badge-bg);
-            border: 1px solid var(--badge-border);
-            color: var(--badge-text);
-            font-size: 11px;
-            font-weight: 700;
-            margin-bottom: 12px;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-        .dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #10b981;
-            box-shadow: 0 0 10px #10b981;
-        }
-        h1 {
-            font-size: 30px;
-            font-weight: 800;
-            letter-spacing: -0.02em;
-            margin-bottom: 10px;
-            background: var(--heading-gradient);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        p.subtitle {
-            color: var(--text-muted);
-            font-size: 14px;
-            max-width: 620px;
-            margin: 0 auto;
-            line-height: 1.5;
-        }
-        .embed-card {
-            background: var(--surface);
-            border-radius: 20px;
-            border: 1px solid var(--border);
-            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.4);
-            overflow: hidden;
-            padding: 16px;
-            transition: background-color 0.3s ease, border-color 0.3s ease;
-        }
-        .instructions-bar {
-            margin-top: 20px;
-            padding: 14px 18px;
-            background: var(--surface-inner);
-            border-radius: 12px;
-            border: 1px solid var(--border);
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            font-size: 12px;
-            color: var(--text-muted);
-        }
-        code {
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            color: var(--badge-text);
-            background: var(--badge-bg);
-            padding: 3px 8px;
-            border-radius: 6px;
-            border: 1px solid var(--badge-border);
-            font-size: 12px;
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <nav class="top-nav">
-            <a href="/" class="brand-link">
-                <div class="brand-icon">★</div>
-                <span>Testimonials</span>
-            </a>
-            <div class="nav-actions">
-                <button type="button" id="theme-btn" class="theme-toggle" onclick="toggleDemoTheme()">
-                    <span id="theme-icon">☀️</span>
-                    <span id="theme-label">Switch to Light Host</span>
-                </button>
-                <a href="/" class="back-btn">← Back to Landing Page</a>
-            </div>
-        </nav>
-
-        <header class="header">
-            <div class="badge">
-                <span class="dot"></span>
-                <span>Third-Party Embed Runtime Active</span>
-            </div>
-            <h1>Live Wall of Love Embed Verification</h1>
-            <p class="subtitle">
-                Demonstrating third-party website drop-in integration via zero-dependency script tag. The widget automatically adapts to dark and light host themes with zero styling conflicts.
-            </p>
-        </header>
-
-        <main class="embed-card">
-            <!-- Testimonial Wall Embed Container matching Host Theme -->
-            <div id="testimonials-wall" data-space="demo-space" data-theme="dark" data-height="370"></div>
-        </main>
-
-        <footer class="instructions-bar">
-            <span>Client Embed Tag: <code id="embed-snippet">&lt;div id="testimonials-wall" data-space="cloudscale-devops" data-theme="dark"&gt;&lt;/div&gt;</code></span>
-            <span>Zero-Dependency Script: <code>&lt;script src="/embed.js" async&gt;&lt;/script&gt;</code></span>
-        </footer>
-    </div>
-
-    <!-- Official Testimonials Embed Widget Script -->
-    <script src="/embed.js" async></script>
-
-    <script>
-        function toggleDemoTheme() {
-            var html = document.documentElement;
-            var currentTheme = html.getAttribute('data-theme') || 'dark';
-            var newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-            html.setAttribute('data-theme', newTheme);
-
-            var themeIcon = document.getElementById('theme-icon');
-            var themeLabel = document.getElementById('theme-label');
-            var snippet = document.getElementById('embed-snippet');
-
-            if (newTheme === 'dark') {
-                themeIcon.textContent = '☀️';
-                themeLabel.textContent = 'Switch to Light Host';
-                snippet.textContent = '<div id="testimonials-wall" data-space="cloudscale-devops" data-theme="dark"></div>';
-            } else {
-                themeIcon.textContent = '🌙';
-                themeLabel.textContent = 'Switch to Dark Host';
-                snippet.textContent = '<div id="testimonials-wall" data-space="cloudscale-devops" data-theme="light"></div>';
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Live Embed Demo & Verification — Testimonials</title>
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="alternate icon" type="image/x-icon" href="/favicon.ico" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            :root {
+                --primary: #059669;
+                --primary-hover: #10b981;
             }
 
-            // Reload iframe with new theme seamlessly
-            var iframe = document.querySelector('#testimonials-wall iframe');
-            if (iframe) {
-                iframe.src = '/embed/demo-space?theme=' + newTheme;
+            /* Dark Host Theme (Default) */
+            html[data-theme='dark'] {
+                --bg: #090d16;
+                --surface: #111827;
+                --surface-inner: #0f172a;
+                --border: #1f2937;
+                --border-subtle: #374151;
+                --text-main: #f9fafb;
+                --text-muted: #9ca3af;
+                --heading-gradient: linear-gradient(
+                    135deg,
+                    #ffffff 40%,
+                    #94a3b8 100%
+                );
+                --badge-bg: rgba(16, 185, 129, 0.12);
+                --badge-border: rgba(16, 185, 129, 0.3);
+                --badge-text: #34d399;
+                --nav-bg: #1e293b;
+                --nav-border: #334155;
+                --nav-text: #e2e8f0;
             }
-        }
-    </script>
-</body>
+
+            /* Light Host Theme */
+            html[data-theme='light'] {
+                --bg: #f8fafc;
+                --surface: #ffffff;
+                --surface-inner: #f1f5f9;
+                --border: #e2e8f0;
+                --border-subtle: #cbd5e1;
+                --text-main: #0f172a;
+                --text-muted: #64748b;
+                --heading-gradient: linear-gradient(
+                    135deg,
+                    #0f172a 40%,
+                    #475569 100%
+                );
+                --badge-bg: #ecfdf5;
+                --badge-border: #a7f3d0;
+                --badge-text: #059669;
+                --nav-bg: #ffffff;
+                --nav-border: #e2e8f0;
+                --nav-text: #334155;
+            }
+
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+            body {
+                font-family:
+                    'Plus Jakarta Sans',
+                    -apple-system,
+                    BlinkMacSystemFont,
+                    'Segoe UI',
+                    Roboto,
+                    sans-serif;
+                background: var(--bg);
+                color: var(--text-main);
+                min-height: 100vh;
+                padding: 24px 16px 48px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                transition:
+                    background-color 0.3s ease,
+                    color 0.3s ease;
+            }
+            .container {
+                width: 100%;
+                max-width: 1140px;
+                margin: 0 auto;
+            }
+            .top-nav {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-bottom: 28px;
+                padding-bottom: 18px;
+                border-bottom: 1px solid var(--border);
+            }
+            .brand-link {
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                color: var(--text-main);
+                text-decoration: none;
+                font-weight: 700;
+                font-size: 16px;
+            }
+            .brand-icon {
+                width: 32px;
+                height: 32px;
+                border-radius: 8px;
+                background: linear-gradient(135deg, #10b981, #0d9488);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: #fff;
+                font-size: 16px;
+            }
+            .nav-actions {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+            .theme-toggle {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                background: var(--nav-bg);
+                color: var(--nav-text);
+                font-size: 12px;
+                font-weight: 600;
+                padding: 7px 14px;
+                border-radius: 8px;
+                border: 1px solid var(--nav-border);
+                cursor: pointer;
+                transition: all 0.2s ease;
+            }
+            .theme-toggle:hover {
+                border-color: var(--primary);
+                color: var(--primary);
+            }
+            .back-btn {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                background: var(--nav-bg);
+                color: var(--nav-text);
+                text-decoration: none;
+                font-size: 13px;
+                font-weight: 600;
+                padding: 7px 14px;
+                border-radius: 8px;
+                border: 1px solid var(--nav-border);
+                transition: all 0.2s ease;
+            }
+            .back-btn:hover {
+                border-color: var(--primary);
+                color: var(--primary);
+            }
+            .header {
+                text-align: center;
+                margin-bottom: 28px;
+            }
+            .badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                padding: 5px 12px;
+                border-radius: 9999px;
+                background: var(--badge-bg);
+                border: 1px solid var(--badge-border);
+                color: var(--badge-text);
+                font-size: 11px;
+                font-weight: 700;
+                margin-bottom: 12px;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+            }
+            .dot {
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                background: #10b981;
+                box-shadow: 0 0 10px #10b981;
+            }
+            h1 {
+                font-size: 30px;
+                font-weight: 800;
+                letter-spacing: -0.02em;
+                margin-bottom: 10px;
+                background: var(--heading-gradient);
+                -webkit-background-clip: text;
+                background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+            p.subtitle {
+                color: var(--text-muted);
+                font-size: 14px;
+                max-width: 620px;
+                margin: 0 auto;
+                line-height: 1.5;
+            }
+            .embed-card {
+                background: var(--surface);
+                border-radius: 20px;
+                border: 1px solid var(--border);
+                box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.4);
+                overflow: hidden;
+                padding: 16px;
+                transition:
+                    background-color 0.3s ease,
+                    border-color 0.3s ease;
+            }
+            .instructions-bar {
+                margin-top: 20px;
+                padding: 14px 18px;
+                background: var(--surface-inner);
+                border-radius: 12px;
+                border: 1px solid var(--border);
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+                font-size: 12px;
+                color: var(--text-muted);
+            }
+            code {
+                font-family:
+                    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+                    monospace;
+                color: var(--badge-text);
+                background: var(--badge-bg);
+                padding: 3px 8px;
+                border-radius: 6px;
+                border: 1px solid var(--badge-border);
+                font-size: 12px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <nav class="top-nav">
+                <a href="/" class="brand-link">
+                    <div class="brand-icon">★</div>
+                    <span>Testimonials</span>
+                </a>
+                <div class="nav-actions">
+                    <button
+                        type="button"
+                        id="theme-btn"
+                        class="theme-toggle"
+                        onclick="toggleDemoTheme()"
+                    >
+                        <span id="theme-icon">☀️</span>
+                        <span id="theme-label">Switch to Light Host</span>
+                    </button>
+                    <a href="/" class="back-btn">← Back to Landing Page</a>
+                </div>
+            </nav>
+
+            <header class="header">
+                <div class="badge">
+                    <span class="dot"></span>
+                    <span>Third-Party Embed Runtime Active</span>
+                </div>
+                <h1>Live Wall of Love Embed Verification</h1>
+                <p class="subtitle">
+                    Demonstrating third-party website drop-in integration via
+                    zero-dependency script tag. The widget automatically adapts
+                    to dark and light host themes with zero styling conflicts.
+                </p>
+            </header>
+
+            <main class="embed-card">
+                <!-- Testimonial Wall Embed Container matching Host Theme -->
+                <div
+                    id="testimonials-wall"
+                    data-space="demo-space"
+                    data-theme="dark"
+                    data-height="370"
+                ></div>
+            </main>
+
+            <footer class="instructions-bar">
+                <span
+                    >Client Embed Tag:
+                    <code id="embed-snippet"
+                        >&lt;div id="testimonials-wall"
+                        data-space="cloudscale-devops"
+                        data-theme="dark"&gt;&lt;/div&gt;</code
+                    ></span
+                >
+                <span
+                    >Zero-Dependency Script:
+                    <code
+                        >&lt;script src="/embed.js"
+                        async&gt;&lt;/script&gt;</code
+                    ></span
+                >
+            </footer>
+        </div>
+
+        <!-- Official Testimonials Embed Widget Script -->
+        <script src="/embed.js" async></script>
+
+        <script>
+            function toggleDemoTheme() {
+                var html = document.documentElement;
+                var currentTheme = html.getAttribute('data-theme') || 'dark';
+                var newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                html.setAttribute('data-theme', newTheme);
+
+                var themeIcon = document.getElementById('theme-icon');
+                var themeLabel = document.getElementById('theme-label');
+                var snippet = document.getElementById('embed-snippet');
+
+                if (newTheme === 'dark') {
+                    themeIcon.textContent = '☀️';
+                    themeLabel.textContent = 'Switch to Light Host';
+                    snippet.textContent =
+                        '<div id="testimonials-wall" data-space="cloudscale-devops" data-theme="dark"></div>';
+                } else {
+                    themeIcon.textContent = '🌙';
+                    themeLabel.textContent = 'Switch to Dark Host';
+                    snippet.textContent =
+                        '<div id="testimonials-wall" data-space="cloudscale-devops" data-theme="light"></div>';
+                }
+
+                // Reload iframe with new theme seamlessly
+                var iframe = document.querySelector(
+                    '#testimonials-wall iframe',
+                );
+                if (iframe) {
+                    iframe.src = '/embed/demo-space?theme=' + newTheme;
+                }
+            }
+        </script>
+    </body>
 </html>

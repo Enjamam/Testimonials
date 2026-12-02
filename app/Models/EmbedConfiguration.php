@@ -17,7 +17,7 @@ use Illuminate\Support\Carbon;
  * @property bool $animation_enabled
  * @property string|null $background_color
  * @property int $item_limit
- * @property array<string, bool>|null $display_options
+ * @property array<string, bool|int|string|null>|null $display_options
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  * @property-read Space $space

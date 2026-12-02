@@ -1,10 +1,16 @@
 import { Head, Link, useForm } from '@inertiajs/react';
-import { ArrowLeft, Check, Palette } from 'lucide-react';
+import { ArrowLeft, Palette } from 'lucide-react';
 import React from 'react';
 import InputError from '@/components/input-error';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+    Card,
+    CardContent,
+    CardDescription,
+    CardHeader,
+    CardTitle,
+} from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -40,11 +46,10 @@ interface SpaceData {
 
 interface Props {
     space: SpaceData;
-    themes: string[];
     defaultFieldConfiguration: FieldConfig;
 }
 
-export default function SpaceEdit({ space, themes, defaultFieldConfiguration }: Props) {
+export default function SpaceEdit({ space, defaultFieldConfiguration }: Props) {
     const { data, setData, put, processing, errors } = useForm({
         name: space.name,
         title: space.title,
@@ -53,10 +58,15 @@ export default function SpaceEdit({ space, themes, defaultFieldConfiguration }: 
         slug: space.slug,
         theme: space.theme,
         rating_enabled: space.rating_enabled,
-        field_configuration: space.field_configuration ?? defaultFieldConfiguration,
+        field_configuration:
+            space.field_configuration ?? defaultFieldConfiguration,
     });
 
-    const handleFieldToggle = (fieldKey: keyof FieldConfig, property: 'enabled' | 'required', checked: boolean) => {
+    const handleFieldToggle = (
+        fieldKey: keyof FieldConfig,
+        property: 'enabled' | 'required',
+        checked: boolean,
+    ) => {
         setData((prev) => {
             const current = { ...prev.field_configuration };
             const field = { ...current[fieldKey] };
@@ -110,9 +120,12 @@ export default function SpaceEdit({ space, themes, defaultFieldConfiguration }: 
                         </Link>
                     </Button>
                     <div>
-                        <h1 className="text-2xl font-bold tracking-tight">Edit Space Settings</h1>
-                        <p className="text-muted-foreground text-sm">
-                            Update copy, theme styling, and submission fields for &quot;{space.name}&quot;.
+                        <h1 className="text-2xl font-bold tracking-tight">
+                            Edit Space Settings
+                        </h1>
+                        <p className="text-sm text-muted-foreground">
+                            Update copy, theme styling, and submission fields
+                            for &quot;{space.name}&quot;.
                         </p>
                     </div>
                 </div>
@@ -121,18 +134,24 @@ export default function SpaceEdit({ space, themes, defaultFieldConfiguration }: 
                     {/* Basic Details */}
                     <Card>
                         <CardHeader>
-                            <CardTitle className="text-lg">Space Details</CardTitle>
+                            <CardTitle className="text-lg">
+                                Space Details
+                            </CardTitle>
                             <CardDescription>
                                 Internal identification and custom URL slug.
                             </CardDescription>
                         </CardHeader>
                         <CardContent className="space-y-4">
                             <div className="grid gap-2">
-                                <Label htmlFor="name">Internal Space Name *</Label>
+                                <Label htmlFor="name">
+                                    Internal Space Name *
+                                </Label>
                                 <Input
                                     id="name"
                                     value={data.name}
-                                    onChange={(e) => setData('name', e.target.value)}
+                                    onChange={(e) =>
+                                        setData('name', e.target.value)
+                                    }
                                     required
                                 />
                                 <InputError message={errors.name} />
@@ -141,14 +160,21 @@ export default function SpaceEdit({ space, themes, defaultFieldConfiguration }: 
                             <div className="grid gap-2">
                                 <Label htmlFor="slug">Space URL Slug *</Label>
                                 <div className="flex items-center rounded-md border bg-muted/30 px-3">
-                                    <span className="text-muted-foreground select-none text-xs sm:text-sm">
+                                    <span className="text-xs text-muted-foreground select-none sm:text-sm">
                                         /s/
                                     </span>
                                     <input
                                         id="slug"
-                                        className="h-9 w-full bg-transparent px-1 text-sm outline-none font-mono"
+                                        className="h-9 w-full bg-transparent px-1 font-mono text-sm outline-none"
                                         value={data.slug}
-                                        onChange={(e) => setData('slug', e.target.value.toLowerCase().replace(/[^\w-]/g, ''))}
+                                        onChange={(e) =>
+                                            setData(
+                                                'slug',
+                                                e.target.value
+                                                    .toLowerCase()
+                                                    .replace(/[^\w-]/g, ''),
+                                            )
+                                        }
                                         required
                                     />
                                 </div>
@@ -160,39 +186,54 @@ export default function SpaceEdit({ space, themes, defaultFieldConfiguration }: 
                     {/* Public Form Copy & Questions */}
                     <Card>
                         <CardHeader>
-                            <CardTitle className="text-lg">Public Page Copy</CardTitle>
+                            <CardTitle className="text-lg">
+                                Public Page Copy
+                            </CardTitle>
                             <CardDescription>
-                                What respondents see when they arrive at your collection page.
+                                What respondents see when they arrive at your
+                                collection page.
                             </CardDescription>
                         </CardHeader>
                         <CardContent className="space-y-4">
                             <div className="grid gap-2">
-                                <Label htmlFor="title">Public Page Header Title *</Label>
+                                <Label htmlFor="title">
+                                    Public Page Header Title *
+                                </Label>
                                 <Input
                                     id="title"
                                     value={data.title}
-                                    onChange={(e) => setData('title', e.target.value)}
+                                    onChange={(e) =>
+                                        setData('title', e.target.value)
+                                    }
                                     required
                                 />
                                 <InputError message={errors.title} />
                             </div>
 
                             <div className="grid gap-2">
-                                <Label htmlFor="subtitle">Subtitle / Motivation</Label>
+                                <Label htmlFor="subtitle">
+                                    Subtitle / Motivation
+                                </Label>
                                 <Input
                                     id="subtitle"
                                     value={data.subtitle}
-                                    onChange={(e) => setData('subtitle', e.target.value)}
+                                    onChange={(e) =>
+                                        setData('subtitle', e.target.value)
+                                    }
                                 />
                                 <InputError message={errors.subtitle} />
                             </div>
 
                             <div className="grid gap-2">
-                                <Label htmlFor="ask">Testimonial Prompt / Ask Question</Label>
+                                <Label htmlFor="ask">
+                                    Testimonial Prompt / Ask Question
+                                </Label>
                                 <Textarea
                                     id="ask"
                                     value={data.ask}
-                                    onChange={(e) => setData('ask', e.target.value)}
+                                    onChange={(e) =>
+                                        setData('ask', e.target.value)
+                                    }
                                     rows={3}
                                 />
                                 <InputError message={errors.ask} />
@@ -202,12 +243,23 @@ export default function SpaceEdit({ space, themes, defaultFieldConfiguration }: 
                                 <Checkbox
                                     id="rating_enabled"
                                     checked={data.rating_enabled}
-                                    onCheckedChange={(checked) => setData('rating_enabled', Boolean(checked))}
+                                    onCheckedChange={(checked) =>
+                                        setData(
+                                            'rating_enabled',
+                                            Boolean(checked),
+                                        )
+                                    }
                                 />
-                                <Label htmlFor="rating_enabled" className="cursor-pointer font-normal">
-                                    <span className="font-medium text-foreground">Collect 1 to 5 Star Rating</span>
-                                    <span className="text-muted-foreground block text-xs">
-                                        Allows respondents to rate your product or service with stars.
+                                <Label
+                                    htmlFor="rating_enabled"
+                                    className="cursor-pointer font-normal"
+                                >
+                                    <span className="font-medium text-foreground">
+                                        Collect 1 to 5 Star Rating
+                                    </span>
+                                    <span className="block text-xs text-muted-foreground">
+                                        Allows respondents to rate your product
+                                        or service with stars.
                                     </span>
                                 </Label>
                             </div>
@@ -228,12 +280,42 @@ export default function SpaceEdit({ space, themes, defaultFieldConfiguration }: 
                         <CardContent>
                             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                                 {[
-                                    { id: 'minimal-light', label: 'Minimal Light', desc: 'Crisp Apple-style white with subtle glow', bg: 'bg-white border-zinc-200 text-zinc-900' },
-                                    { id: 'minimal-dark', label: 'Minimal Dark', desc: 'Sleek dark obsidian tech styling', bg: 'bg-zinc-950 border-zinc-800 text-zinc-100' },
-                                    { id: 'soft-color', label: 'Soft Lavender', desc: 'Warm gentle pastel lavender & purple', bg: 'bg-indigo-50/70 border-indigo-200 text-indigo-950' },
-                                    { id: 'emerald-growth', label: 'Emerald Growth', desc: 'Vibrant mint & emerald fintech aura', bg: 'bg-emerald-950 border-emerald-800 text-emerald-100' },
-                                    { id: 'midnight-indigo', label: 'Midnight Indigo', desc: 'Deep violet gradient with neon aura', bg: 'bg-slate-950 border-indigo-800 text-indigo-100' },
-                                    { id: 'sunset-rose', label: 'Sunset Amber', desc: 'Warm rose & coral sunset glow', bg: 'bg-rose-50 border-rose-200 text-rose-950' },
+                                    {
+                                        id: 'minimal-light',
+                                        label: 'Minimal Light',
+                                        desc: 'Crisp Apple-style white with subtle glow',
+                                        bg: 'bg-white border-zinc-200 text-zinc-900',
+                                    },
+                                    {
+                                        id: 'minimal-dark',
+                                        label: 'Minimal Dark',
+                                        desc: 'Sleek dark obsidian tech styling',
+                                        bg: 'bg-zinc-950 border-zinc-800 text-zinc-100',
+                                    },
+                                    {
+                                        id: 'soft-color',
+                                        label: 'Soft Lavender',
+                                        desc: 'Warm gentle pastel lavender & purple',
+                                        bg: 'bg-indigo-50/70 border-indigo-200 text-indigo-950',
+                                    },
+                                    {
+                                        id: 'emerald-growth',
+                                        label: 'Emerald Growth',
+                                        desc: 'Vibrant mint & emerald fintech aura',
+                                        bg: 'bg-emerald-950 border-emerald-800 text-emerald-100',
+                                    },
+                                    {
+                                        id: 'midnight-indigo',
+                                        label: 'Midnight Indigo',
+                                        desc: 'Deep violet gradient with neon aura',
+                                        bg: 'bg-slate-950 border-indigo-800 text-indigo-100',
+                                    },
+                                    {
+                                        id: 'sunset-rose',
+                                        label: 'Sunset Amber',
+                                        desc: 'Warm rose & coral sunset glow',
+                                        bg: 'bg-rose-50 border-rose-200 text-rose-950',
+                                    },
                                 ].map((t) => (
                                     <div
                                         key={t.id}
@@ -244,16 +326,29 @@ export default function SpaceEdit({ space, themes, defaultFieldConfiguration }: 
                                                 : 'border-muted hover:border-zinc-300 dark:hover:border-zinc-700'
                                         }`}
                                     >
-                                        <div className={`mb-3 flex h-16 w-full items-center justify-center rounded border ${t.bg}`}>
-                                            <span className="text-xs font-medium">Preview</span>
+                                        <div
+                                            className={`mb-3 flex h-16 w-full items-center justify-center rounded border ${t.bg}`}
+                                        >
+                                            <span className="text-xs font-medium">
+                                                Preview
+                                            </span>
                                         </div>
                                         <div className="flex items-center justify-between">
-                                            <div className="font-medium text-sm">{t.label}</div>
+                                            <div className="text-sm font-medium">
+                                                {t.label}
+                                            </div>
                                             {data.theme === t.id && (
-                                                <Badge variant="default" className="h-5 px-1.5 text-[10px]">Active</Badge>
+                                                <Badge
+                                                    variant="default"
+                                                    className="h-5 px-1.5 text-[10px]"
+                                                >
+                                                    Active
+                                                </Badge>
                                             )}
                                         </div>
-                                        <div className="text-muted-foreground mt-1 text-xs">{t.desc}</div>
+                                        <div className="mt-1 text-xs text-muted-foreground">
+                                            {t.desc}
+                                        </div>
                                     </div>
                                 ))}
                             </div>
@@ -264,47 +359,89 @@ export default function SpaceEdit({ space, themes, defaultFieldConfiguration }: 
                     {/* Respondent Fields Configuration */}
                     <Card>
                         <CardHeader>
-                            <CardTitle className="text-lg">Respondent Fields</CardTitle>
+                            <CardTitle className="text-lg">
+                                Respondent Fields
+                            </CardTitle>
                             <CardDescription>
                                 Toggle available respondent input fields.
                             </CardDescription>
                         </CardHeader>
                         <CardContent>
                             <div className="divide-y rounded-md border text-sm">
-                                <div className="flex items-center justify-between p-3.5 bg-muted/10">
+                                <div className="flex items-center justify-between bg-muted/10 p-3.5">
                                     <div>
-                                        <div className="font-medium text-foreground">Respondent Name</div>
-                                        <div className="text-muted-foreground text-xs">Required by system</div>
+                                        <div className="font-medium text-foreground">
+                                            Respondent Name
+                                        </div>
+                                        <div className="text-xs text-muted-foreground">
+                                            Required by system
+                                        </div>
                                     </div>
-                                    <Badge variant="secondary">Always Required</Badge>
+                                    <Badge variant="secondary">
+                                        Always Required
+                                    </Badge>
                                 </div>
 
-                                <div className="flex items-center justify-between p-3.5 bg-muted/10">
+                                <div className="flex items-center justify-between bg-muted/10 p-3.5">
                                     <div>
-                                        <div className="font-medium text-foreground">Respondent Email</div>
-                                        <div className="text-muted-foreground text-xs">Used for verification, never published publicly</div>
+                                        <div className="font-medium text-foreground">
+                                            Respondent Email
+                                        </div>
+                                        <div className="text-xs text-muted-foreground">
+                                            Used for verification, never
+                                            published publicly
+                                        </div>
                                     </div>
-                                    <Badge variant="secondary">Always Required</Badge>
+                                    <Badge variant="secondary">
+                                        Always Required
+                                    </Badge>
                                 </div>
 
                                 <div className="flex flex-col gap-2 p-3.5 sm:flex-row sm:items-center sm:justify-between">
                                     <div>
-                                        <div className="font-medium text-foreground">Company Name / Title</div>
-                                        <div className="text-muted-foreground text-xs">e.g. &quot;CEO at Acme Inc&quot;</div>
+                                        <div className="font-medium text-foreground">
+                                            Company Name / Title
+                                        </div>
+                                        <div className="text-xs text-muted-foreground">
+                                            e.g. &quot;CEO at Acme Inc&quot;
+                                        </div>
                                     </div>
                                     <div className="flex items-center gap-4">
-                                        <label className="flex items-center gap-2 cursor-pointer text-xs">
+                                        <label className="flex cursor-pointer items-center gap-2 text-xs">
                                             <Checkbox
-                                                checked={data.field_configuration.company_name?.enabled ?? false}
-                                                onCheckedChange={(c) => handleFieldToggle('company_name', 'enabled', Boolean(c))}
+                                                checked={
+                                                    data.field_configuration
+                                                        .company_name
+                                                        ?.enabled ?? false
+                                                }
+                                                onCheckedChange={(c) =>
+                                                    handleFieldToggle(
+                                                        'company_name',
+                                                        'enabled',
+                                                        Boolean(c),
+                                                    )
+                                                }
                                             />
                                             Enabled
                                         </label>
-                                        <label className="flex items-center gap-2 cursor-pointer text-xs">
+                                        <label className="flex cursor-pointer items-center gap-2 text-xs">
                                             <Checkbox
-                                                disabled={!data.field_configuration.company_name?.enabled}
-                                                checked={data.field_configuration.company_name?.required ?? false}
-                                                onCheckedChange={(c) => handleFieldToggle('company_name', 'required', Boolean(c))}
+                                                disabled={
+                                                    !data.field_configuration
+                                                        .company_name?.enabled
+                                                }
+                                                checked={
+                                                    data.field_configuration
+                                                        .company_name
+                                                        ?.required ?? false
+                                                }
+                                                onCheckedChange={(c) =>
+                                                    handleFieldToggle(
+                                                        'company_name',
+                                                        'required',
+                                                        Boolean(c),
+                                                    )
+                                                }
                                             />
                                             Required
                                         </label>
@@ -313,22 +450,49 @@ export default function SpaceEdit({ space, themes, defaultFieldConfiguration }: 
 
                                 <div className="flex flex-col gap-2 p-3.5 sm:flex-row sm:items-center sm:justify-between">
                                     <div>
-                                        <div className="font-medium text-foreground">Social Profile URL</div>
-                                        <div className="text-muted-foreground text-xs">e.g. LinkedIn or X profile link</div>
+                                        <div className="font-medium text-foreground">
+                                            Social Profile URL
+                                        </div>
+                                        <div className="text-xs text-muted-foreground">
+                                            e.g. LinkedIn or X profile link
+                                        </div>
                                     </div>
                                     <div className="flex items-center gap-4">
-                                        <label className="flex items-center gap-2 cursor-pointer text-xs">
+                                        <label className="flex cursor-pointer items-center gap-2 text-xs">
                                             <Checkbox
-                                                checked={data.field_configuration.social_url?.enabled ?? false}
-                                                onCheckedChange={(c) => handleFieldToggle('social_url', 'enabled', Boolean(c))}
+                                                checked={
+                                                    data.field_configuration
+                                                        .social_url?.enabled ??
+                                                    false
+                                                }
+                                                onCheckedChange={(c) =>
+                                                    handleFieldToggle(
+                                                        'social_url',
+                                                        'enabled',
+                                                        Boolean(c),
+                                                    )
+                                                }
                                             />
                                             Enabled
                                         </label>
-                                        <label className="flex items-center gap-2 cursor-pointer text-xs">
+                                        <label className="flex cursor-pointer items-center gap-2 text-xs">
                                             <Checkbox
-                                                disabled={!data.field_configuration.social_url?.enabled}
-                                                checked={data.field_configuration.social_url?.required ?? false}
-                                                onCheckedChange={(c) => handleFieldToggle('social_url', 'required', Boolean(c))}
+                                                disabled={
+                                                    !data.field_configuration
+                                                        .social_url?.enabled
+                                                }
+                                                checked={
+                                                    data.field_configuration
+                                                        .social_url?.required ??
+                                                    false
+                                                }
+                                                onCheckedChange={(c) =>
+                                                    handleFieldToggle(
+                                                        'social_url',
+                                                        'required',
+                                                        Boolean(c),
+                                                    )
+                                                }
                                             />
                                             Required
                                         </label>
@@ -337,22 +501,49 @@ export default function SpaceEdit({ space, themes, defaultFieldConfiguration }: 
 
                                 <div className="flex flex-col gap-2 p-3.5 sm:flex-row sm:items-center sm:justify-between">
                                     <div>
-                                        <div className="font-medium text-foreground">Profile Photo Upload</div>
-                                        <div className="text-muted-foreground text-xs">JPG, PNG, or WebP avatar image</div>
+                                        <div className="font-medium text-foreground">
+                                            Profile Photo Upload
+                                        </div>
+                                        <div className="text-xs text-muted-foreground">
+                                            JPG, PNG, or WebP avatar image
+                                        </div>
                                     </div>
                                     <div className="flex items-center gap-4">
-                                        <label className="flex items-center gap-2 cursor-pointer text-xs">
+                                        <label className="flex cursor-pointer items-center gap-2 text-xs">
                                             <Checkbox
-                                                checked={data.field_configuration.profile_photo?.enabled ?? false}
-                                                onCheckedChange={(c) => handleFieldToggle('profile_photo', 'enabled', Boolean(c))}
+                                                checked={
+                                                    data.field_configuration
+                                                        .profile_photo
+                                                        ?.enabled ?? false
+                                                }
+                                                onCheckedChange={(c) =>
+                                                    handleFieldToggle(
+                                                        'profile_photo',
+                                                        'enabled',
+                                                        Boolean(c),
+                                                    )
+                                                }
                                             />
                                             Enabled
                                         </label>
-                                        <label className="flex items-center gap-2 cursor-pointer text-xs">
+                                        <label className="flex cursor-pointer items-center gap-2 text-xs">
                                             <Checkbox
-                                                disabled={!data.field_configuration.profile_photo?.enabled}
-                                                checked={data.field_configuration.profile_photo?.required ?? false}
-                                                onCheckedChange={(c) => handleFieldToggle('profile_photo', 'required', Boolean(c))}
+                                                disabled={
+                                                    !data.field_configuration
+                                                        .profile_photo?.enabled
+                                                }
+                                                checked={
+                                                    data.field_configuration
+                                                        .profile_photo
+                                                        ?.required ?? false
+                                                }
+                                                onCheckedChange={(c) =>
+                                                    handleFieldToggle(
+                                                        'profile_photo',
+                                                        'required',
+                                                        Boolean(c),
+                                                    )
+                                                }
                                             />
                                             Required
                                         </label>

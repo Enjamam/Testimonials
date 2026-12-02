@@ -6,6 +6,7 @@
 > This file is the high-level source of truth for product intent, scope, requirements, constraints, architecture direction, security rules, and agent behavior.
 >
 > Detailed implementation guidance lives in:
+>
 > - `docs/PRD.md`
 > - `docs/ARCHITECTURE.md`
 > - `docs/IMPLEMENTATION_PLAN.md`
@@ -21,7 +22,7 @@
 
 A minimal SaaS for collecting, managing, moderating, and publicly displaying customer testimonials.
 
-The product is conceptually similar to the *category* of products such as Testimonial.to, but implementation, code, branding, assets, copy, and UI must be original.
+The product is conceptually similar to the _category_ of products such as Testimonial.to, but implementation, code, branding, assets, copy, and UI must be original.
 
 ## Core concept
 

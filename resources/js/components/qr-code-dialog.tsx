@@ -18,7 +18,12 @@ interface Props {
     spaceName: string;
 }
 
-export default function QrCodeDialog({ open, onOpenChange, url, spaceName }: Props) {
+export default function QrCodeDialog({
+    open,
+    onOpenChange,
+    url,
+    spaceName,
+}: Props) {
     const [copied, setCopied] = useState(false);
     const [downloading, setDownloading] = useState(false);
 
@@ -65,10 +70,16 @@ export default function QrCodeDialog({ open, onOpenChange, url, spaceName }: Pro
                     <div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
                         <QrCode className="h-6 w-6" />
                     </div>
-                    <DialogTitle className="text-xl">Scan to Leave a Testimonial</DialogTitle>
+                    <DialogTitle className="text-xl">
+                        Scan to Leave a Testimonial
+                    </DialogTitle>
                     <DialogDescription className="text-xs">
-                        Customers can scan this code using their phone camera to instantly submit feedback for{' '}
-                        <span className="font-semibold text-foreground">{spaceName}</span>.
+                        Customers can scan this code using their phone camera to
+                        instantly submit feedback for{' '}
+                        <span className="font-semibold text-foreground">
+                            {spaceName}
+                        </span>
+                        .
                     </DialogDescription>
                 </DialogHeader>
 
@@ -87,23 +98,35 @@ export default function QrCodeDialog({ open, onOpenChange, url, spaceName }: Pro
 
                     {/* Target Link */}
                     <div className="mt-4 flex w-full items-center justify-between rounded-lg border bg-muted/40 px-3 py-2 text-xs">
-                        <span className="font-mono text-muted-foreground truncate max-w-[280px]">{url}</span>
+                        <span className="max-w-[280px] truncate font-mono text-muted-foreground">
+                            {url}
+                        </span>
                         <button
                             type="button"
                             onClick={handleCopy}
-                            className="ml-2 inline-flex items-center text-primary font-medium hover:underline"
+                            className="ml-2 inline-flex items-center font-medium text-primary hover:underline"
                         >
-                            {copied ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />}
+                            {copied ? (
+                                <Check className="h-3.5 w-3.5 text-emerald-500" />
+                            ) : (
+                                <Copy className="h-3.5 w-3.5" />
+                            )}
                         </button>
                     </div>
 
                     <p className="mt-2 text-center text-[11px] text-muted-foreground">
-                        💡 Perfect for reception desks, event badges, printed receipts, flyers, and storefronts.
+                        💡 Perfect for reception desks, event badges, printed
+                        receipts, flyers, and storefronts.
                     </p>
                 </div>
 
-                <DialogFooter className="flex flex-col sm:flex-row gap-2 sm:justify-between">
-                    <Button variant="outline" size="sm" onClick={handleDownload} disabled={downloading}>
+                <DialogFooter className="flex flex-col gap-2 sm:flex-row sm:justify-between">
+                    <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={handleDownload}
+                        disabled={downloading}
+                    >
                         <Download className="mr-1.5 h-3.5 w-3.5" />
                         {downloading ? 'Downloading...' : 'Download PNG'}
                     </Button>

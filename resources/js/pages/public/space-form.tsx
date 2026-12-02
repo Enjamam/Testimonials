@@ -4,12 +4,10 @@ import {
     Check,
     CheckCircle2,
     Copy,
-    Heart,
     Lock,
     PartyPopper,
     Sparkles,
     Star,
-    UploadCloud,
     X,
 } from 'lucide-react';
 import React, { useState } from 'react';
@@ -19,13 +17,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
-import {
-    Dialog,
-    DialogContent,
-    DialogDescription,
-    DialogHeader,
-    DialogTitle,
-} from '@/components/ui/dialog';
+import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
@@ -41,7 +33,13 @@ interface SpaceData {
     title: string;
     subtitle: string | null;
     ask: string | null;
-    theme: 'minimal-light' | 'minimal-dark' | 'soft-color' | 'emerald-growth' | 'midnight-indigo' | 'sunset-rose';
+    theme:
+        | 'minimal-light'
+        | 'minimal-dark'
+        | 'soft-color'
+        | 'emerald-growth'
+        | 'midnight-indigo'
+        | 'sunset-rose';
     rating_enabled: boolean;
     field_configuration: {
         name: FieldConfig;
@@ -69,12 +67,18 @@ const RATING_DESCRIPTIONS: Record<number, string> = {
     5: 'Exceptional — loved it!',
 };
 
-export default function SpaceForm({ space, can_accept_testimonials }: PageProps) {
-    const { flash } = usePage<{ flash?: { success?: string; error?: string } }>().props;
+export default function SpaceForm({
+    space,
+    can_accept_testimonials,
+}: PageProps) {
+    const { flash } = usePage<{
+        flash?: { success?: string; error?: string };
+    }>().props;
     const [hoverRating, setHoverRating] = useState<number | null>(null);
     const [previewUrl, setPreviewUrl] = useState<string | null>(null);
     const [hasSubmitted, setHasSubmitted] = useState<boolean>(false);
-    const [showCelebrationModal, setShowCelebrationModal] = useState<boolean>(false);
+    const [showCelebrationModal, setShowCelebrationModal] =
+        useState<boolean>(false);
     const [photoError, setPhotoError] = useState<string | null>(null);
     const [copiedShareLink, setCopiedShareLink] = useState<boolean>(false);
     const [submittedSummary, setSubmittedSummary] = useState<{
@@ -85,42 +89,51 @@ export default function SpaceForm({ space, can_accept_testimonials }: PageProps)
         previewUrl?: string | null;
     } | null>(null);
 
-    const { data, setData, post, processing, errors, reset, clearErrors } = useForm<{
-        name: string;
-        email: string;
-        company_name: string;
-        social_url: string;
-        profile_photo: File | null;
-        rating: number | null;
-        testimonial: string;
-        consent_given: boolean;
-        website_hp: string;
-    }>({
-        name: '',
-        email: '',
-        company_name: '',
-        social_url: '',
-        profile_photo: null,
-        rating: space.rating_enabled ? 5 : null,
-        testimonial: '',
-        consent_given: false,
-        website_hp: '',
-    });
+    const { data, setData, post, processing, errors, reset, clearErrors } =
+        useForm<{
+            name: string;
+            email: string;
+            company_name: string;
+            social_url: string;
+            profile_photo: File | null;
+            rating: number | null;
+            testimonial: string;
+            consent_given: boolean;
+            website_hp: string;
+        }>({
+            name: '',
+            email: '',
+            company_name: '',
+            social_url: '',
+            profile_photo: null,
+            rating: space.rating_enabled ? 5 : null,
+            testimonial: '',
+            consent_given: false,
+            website_hp: '',
+        });
 
-    const isCompanyEnabled = space.field_configuration.company_name?.enabled ?? false;
-    const isCompanyRequired = space.field_configuration.company_name?.required ?? false;
+    const isCompanyEnabled =
+        space.field_configuration.company_name?.enabled ?? false;
+    const isCompanyRequired =
+        space.field_configuration.company_name?.required ?? false;
 
-    const isSocialEnabled = space.field_configuration.social_url?.enabled ?? false;
-    const isSocialRequired = space.field_configuration.social_url?.required ?? false;
+    const isSocialEnabled =
+        space.field_configuration.social_url?.enabled ?? false;
+    const isSocialRequired =
+        space.field_configuration.social_url?.required ?? false;
 
-    const isPhotoEnabled = space.field_configuration.profile_photo?.enabled ?? false;
-    const isPhotoRequired = space.field_configuration.profile_photo?.required ?? false;
+    const isPhotoEnabled =
+        space.field_configuration.profile_photo?.enabled ?? false;
+    const isPhotoRequired =
+        space.field_configuration.profile_photo?.required ?? false;
 
     const handlePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
         if (file) {
             if (file.size > 2 * 1024 * 1024) {
-                setPhotoError(`The selected file is too large (${(file.size / (1024 * 1024)).toFixed(1)}MB). The profile photo must be less than 2MB.`);
+                setPhotoError(
+                    `The selected file is too large (${(file.size / (1024 * 1024)).toFixed(1)}MB). The profile photo must be less than 2MB.`,
+                );
                 e.target.value = '';
                 setData('profile_photo', null);
                 if (previewUrl) {
@@ -194,7 +207,11 @@ export default function SpaceForm({ space, can_accept_testimonials }: PageProps)
     };
 
     // Synchronize HTML dark mode class with space theme so external dark-mode styles don't conflict
-    const isDarkTheme = ['minimal-dark', 'emerald-growth', 'midnight-indigo'].includes(space.theme);
+    const isDarkTheme = [
+        'minimal-dark',
+        'emerald-growth',
+        'midnight-indigo',
+    ].includes(space.theme);
 
     React.useEffect(() => {
         const root = document.documentElement;
@@ -209,7 +226,13 @@ export default function SpaceForm({ space, can_accept_testimonials }: PageProps)
         return () => {
             // Restore appearance mode on unmount
             const stored = localStorage.getItem('appearance');
-            if (stored === 'dark' || (stored === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches) || (!stored && initialDark)) {
+            if (
+                stored === 'dark' ||
+                (stored === 'system' &&
+                    window.matchMedia('(prefers-color-scheme: dark)')
+                        .matches) ||
+                (!stored && initialDark)
+            ) {
                 root.classList.add('dark');
             } else {
                 root.classList.remove('dark');
@@ -218,28 +241,31 @@ export default function SpaceForm({ space, can_accept_testimonials }: PageProps)
     }, [isDarkTheme]);
 
     // Theme classes configuration with explicit high-contrast styles & atmospheric accents
-    const themeStyles: Record<string, {
-        wrapper: string;
-        glow: string;
-        card: string;
-        heading: string;
-        label: string;
-        input: string;
-        accent: string;
-        button: string;
-        askBanner: string;
-        askBannerTitle: string;
-        badge: string;
-        muted: string;
-        consentBox: string;
-        consentLabel: string;
-        consentDesc: string;
-        checkbox: string;
-        starActive: string;
-        starInactive: string;
-        ratingDesc: string;
-        photoCard: string;
-    }> = {
+    const themeStyles: Record<
+        string,
+        {
+            wrapper: string;
+            glow: string;
+            card: string;
+            heading: string;
+            label: string;
+            input: string;
+            accent: string;
+            button: string;
+            askBanner: string;
+            askBannerTitle: string;
+            badge: string;
+            muted: string;
+            consentBox: string;
+            consentLabel: string;
+            consentDesc: string;
+            checkbox: string;
+            starActive: string;
+            starInactive: string;
+            ratingDesc: string;
+            photoCard: string;
+        }
+    > = {
         'minimal-light': {
             wrapper: 'bg-slate-50/90 text-slate-900',
             glow: 'bg-gradient-to-br from-indigo-200/40 via-slate-200/20 to-transparent',
@@ -256,11 +282,13 @@ export default function SpaceForm({ space, can_accept_testimonials }: PageProps)
             consentBox: 'bg-slate-50 border-slate-200 text-slate-900',
             consentLabel: 'text-slate-900 font-medium',
             consentDesc: 'text-slate-600',
-            checkbox: 'border-slate-400 data-[state=checked]:bg-slate-900 data-[state=checked]:text-white data-[state=checked]:border-slate-900',
+            checkbox:
+                'border-slate-400 data-[state=checked]:bg-slate-900 data-[state=checked]:text-white data-[state=checked]:border-slate-900',
             starActive: 'fill-amber-400 text-amber-400',
             starInactive: 'text-slate-300 hover:text-amber-400',
             ratingDesc: 'text-slate-700 font-medium',
-            photoCard: 'border-slate-300 hover:border-slate-400 bg-slate-50/60 text-slate-700',
+            photoCard:
+                'border-slate-300 hover:border-slate-400 bg-slate-50/60 text-slate-700',
         },
         'minimal-dark': {
             wrapper: 'bg-zinc-950 text-zinc-100',
@@ -278,14 +306,17 @@ export default function SpaceForm({ space, can_accept_testimonials }: PageProps)
             consentBox: 'bg-zinc-800/60 border-zinc-700 text-zinc-200',
             consentLabel: 'text-zinc-100 font-medium',
             consentDesc: 'text-zinc-400',
-            checkbox: 'border-zinc-500 data-[state=checked]:bg-white data-[state=checked]:text-zinc-950 data-[state=checked]:border-white',
+            checkbox:
+                'border-zinc-500 data-[state=checked]:bg-white data-[state=checked]:text-zinc-950 data-[state=checked]:border-white',
             starActive: 'fill-amber-400 text-amber-400',
             starInactive: 'text-zinc-700 hover:text-amber-400',
             ratingDesc: 'text-zinc-300 font-medium',
-            photoCard: 'border-zinc-700 hover:border-zinc-600 bg-zinc-800/40 text-zinc-300',
+            photoCard:
+                'border-zinc-700 hover:border-zinc-600 bg-zinc-800/40 text-zinc-300',
         },
         'soft-color': {
-            wrapper: 'bg-gradient-to-br from-indigo-50/80 via-purple-50/60 to-pink-50/80 text-slate-900',
+            wrapper:
+                'bg-gradient-to-br from-indigo-50/80 via-purple-50/60 to-pink-50/80 text-slate-900',
             glow: 'bg-gradient-to-br from-purple-300/30 via-pink-200/20 to-indigo-200/30',
             card: 'bg-white/90 backdrop-blur-md border-indigo-100/90 shadow-2xl shadow-indigo-100/40 text-slate-900',
             heading: 'text-slate-900',
@@ -293,21 +324,25 @@ export default function SpaceForm({ space, can_accept_testimonials }: PageProps)
             input: 'bg-white border-indigo-200 text-slate-900 placeholder:text-slate-400 focus-visible:border-purple-600 focus-visible:ring-purple-500/20 shadow-xs',
             accent: 'text-purple-600',
             button: 'bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-semibold shadow-md shadow-indigo-200 active:scale-[0.99]',
-            askBanner: 'bg-gradient-to-r from-indigo-50 to-purple-50 border-indigo-100 text-indigo-950',
+            askBanner:
+                'bg-gradient-to-r from-indigo-50 to-purple-50 border-indigo-100 text-indigo-950',
             askBannerTitle: 'text-purple-900',
             badge: 'bg-white text-indigo-800 border-indigo-200 shadow-xs',
             muted: 'text-slate-600',
             consentBox: 'bg-indigo-50/50 border-indigo-100 text-slate-900',
             consentLabel: 'text-slate-900 font-medium',
             consentDesc: 'text-slate-600',
-            checkbox: 'border-indigo-300 data-[state=checked]:bg-indigo-600 data-[state=checked]:text-white data-[state=checked]:border-indigo-600',
+            checkbox:
+                'border-indigo-300 data-[state=checked]:bg-indigo-600 data-[state=checked]:text-white data-[state=checked]:border-indigo-600',
             starActive: 'fill-amber-400 text-amber-400',
             starInactive: 'text-slate-300 hover:text-amber-300',
             ratingDesc: 'text-slate-700 font-medium',
-            photoCard: 'border-indigo-200 hover:border-indigo-300 bg-indigo-50/30 text-slate-700',
+            photoCard:
+                'border-indigo-200 hover:border-indigo-300 bg-indigo-50/30 text-slate-700',
         },
         'emerald-growth': {
-            wrapper: 'bg-gradient-to-b from-slate-950 via-emerald-950/40 to-slate-950 text-emerald-50',
+            wrapper:
+                'bg-gradient-to-b from-slate-950 via-emerald-950/40 to-slate-950 text-emerald-50',
             glow: 'bg-gradient-to-br from-emerald-500/20 via-teal-500/10 to-transparent',
             card: 'bg-slate-900/85 backdrop-blur-md border-emerald-900/60 shadow-2xl shadow-emerald-950/40 text-emerald-50',
             heading: 'text-emerald-100',
@@ -315,21 +350,26 @@ export default function SpaceForm({ space, can_accept_testimonials }: PageProps)
             input: 'bg-slate-805/90 border-emerald-800/60 text-emerald-50 placeholder:text-emerald-600/60 focus-visible:border-emerald-400 focus-visible:ring-emerald-400/20 shadow-xs',
             accent: 'text-emerald-400',
             button: 'bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-slate-950 font-bold shadow-lg shadow-emerald-950/40 active:scale-[0.99]',
-            askBanner: 'bg-emerald-950/50 border-emerald-800/60 text-emerald-100',
+            askBanner:
+                'bg-emerald-950/50 border-emerald-800/60 text-emerald-100',
             askBannerTitle: 'text-emerald-300',
             badge: 'bg-emerald-950/70 text-emerald-300 border-emerald-800/70',
             muted: 'text-emerald-300/70',
-            consentBox: 'bg-emerald-950/40 border-emerald-800/60 text-emerald-100',
+            consentBox:
+                'bg-emerald-950/40 border-emerald-800/60 text-emerald-100',
             consentLabel: 'text-emerald-100 font-medium',
             consentDesc: 'text-emerald-300/70',
-            checkbox: 'border-emerald-600 data-[state=checked]:bg-emerald-400 data-[state=checked]:text-slate-950 data-[state=checked]:border-emerald-400',
+            checkbox:
+                'border-emerald-600 data-[state=checked]:bg-emerald-400 data-[state=checked]:text-slate-950 data-[state=checked]:border-emerald-400',
             starActive: 'fill-amber-400 text-amber-400',
             starInactive: 'text-slate-700 hover:text-amber-400',
             ratingDesc: 'text-emerald-200 font-medium',
-            photoCard: 'border-emerald-800/60 hover:border-emerald-700 bg-emerald-950/30 text-emerald-200',
+            photoCard:
+                'border-emerald-800/60 hover:border-emerald-700 bg-emerald-950/30 text-emerald-200',
         },
         'midnight-indigo': {
-            wrapper: 'bg-gradient-to-b from-slate-950 via-indigo-950/40 to-slate-950 text-indigo-50',
+            wrapper:
+                'bg-gradient-to-b from-slate-950 via-indigo-950/40 to-slate-950 text-indigo-50',
             glow: 'bg-gradient-to-br from-indigo-500/20 via-violet-500/10 to-transparent',
             card: 'bg-slate-900/85 backdrop-blur-md border-indigo-900/60 shadow-2xl shadow-indigo-950/40 text-indigo-50',
             heading: 'text-indigo-100',
@@ -344,14 +384,17 @@ export default function SpaceForm({ space, can_accept_testimonials }: PageProps)
             consentBox: 'bg-indigo-950/40 border-indigo-800/60 text-indigo-100',
             consentLabel: 'text-indigo-100 font-medium',
             consentDesc: 'text-indigo-300/70',
-            checkbox: 'border-indigo-600 data-[state=checked]:bg-indigo-400 data-[state=checked]:text-slate-950 data-[state=checked]:border-indigo-400',
+            checkbox:
+                'border-indigo-600 data-[state=checked]:bg-indigo-400 data-[state=checked]:text-slate-950 data-[state=checked]:border-indigo-400',
             starActive: 'fill-amber-400 text-amber-400',
             starInactive: 'text-slate-700 hover:text-amber-400',
             ratingDesc: 'text-indigo-200 font-medium',
-            photoCard: 'border-indigo-800/60 hover:border-indigo-700 bg-indigo-950/30 text-indigo-200',
+            photoCard:
+                'border-indigo-800/60 hover:border-indigo-700 bg-indigo-950/30 text-indigo-200',
         },
         'sunset-rose': {
-            wrapper: 'bg-gradient-to-b from-amber-50/70 via-rose-50/50 to-orange-50/70 text-stone-900',
+            wrapper:
+                'bg-gradient-to-b from-amber-50/70 via-rose-50/50 to-orange-50/70 text-stone-900',
             glow: 'bg-gradient-to-br from-rose-300/30 via-amber-200/30 to-transparent',
             card: 'bg-white/90 backdrop-blur-md border-rose-150 shadow-2xl shadow-rose-100/50 text-stone-900',
             heading: 'text-stone-900',
@@ -359,110 +402,130 @@ export default function SpaceForm({ space, can_accept_testimonials }: PageProps)
             input: 'bg-white border-rose-200 text-stone-900 placeholder:text-stone-400 focus-visible:border-rose-500 focus-visible:ring-rose-400/20 shadow-xs',
             accent: 'text-rose-600',
             button: 'bg-gradient-to-r from-rose-500 to-amber-500 hover:from-rose-600 hover:to-amber-600 text-white font-semibold shadow-md shadow-rose-200 active:scale-[0.99]',
-            askBanner: 'bg-gradient-to-r from-rose-50 to-amber-50 border-rose-100 text-rose-950',
+            askBanner:
+                'bg-gradient-to-r from-rose-50 to-amber-50 border-rose-100 text-rose-950',
             askBannerTitle: 'text-rose-900',
             badge: 'bg-white text-rose-800 border-rose-200 shadow-xs',
             muted: 'text-stone-600',
             consentBox: 'bg-rose-50/50 border-rose-100 text-stone-900',
             consentLabel: 'text-stone-900 font-medium',
             consentDesc: 'text-stone-600',
-            checkbox: 'border-rose-300 data-[state=checked]:bg-rose-500 data-[state=checked]:text-white data-[state=checked]:border-rose-500',
+            checkbox:
+                'border-rose-300 data-[state=checked]:bg-rose-500 data-[state=checked]:text-white data-[state=checked]:border-rose-500',
             starActive: 'fill-amber-400 text-amber-400',
             starInactive: 'text-stone-300 hover:text-amber-400',
             ratingDesc: 'text-stone-700 font-medium',
-            photoCard: 'border-rose-200 hover:border-rose-300 bg-rose-50/30 text-stone-700',
+            photoCard:
+                'border-rose-200 hover:border-rose-300 bg-rose-50/30 text-stone-700',
         },
     };
 
-    const currentTheme = themeStyles[space.theme] || themeStyles['minimal-light'];
+    const currentTheme =
+        themeStyles[space.theme] || themeStyles['minimal-light'];
 
     // Celebratory Card subcomponent for both popup and standalone view
     const renderCelebrationView = (isModal: boolean) => (
-        <div className={`relative overflow-hidden text-center ${isModal ? 'p-6 sm:p-8' : 'p-8 sm:p-12'}`}>
+        <div
+            className={`relative overflow-hidden text-center ${isModal ? 'p-6 sm:p-8' : 'p-8 sm:p-12'}`}
+        >
             {/* Confetti Particles Effect */}
-            <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-                <span className="absolute top-3 left-8 w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping opacity-75" />
-                <span className="absolute top-10 right-10 w-2 h-2 rounded-sm bg-indigo-500 animate-pulse opacity-80" />
-                <span className="absolute top-16 left-1/4 w-3 h-1.5 rounded-full bg-rose-400 rotate-45 animate-bounce opacity-70" />
-                <span className="absolute top-14 right-1/4 w-2 h-2 rounded-full bg-emerald-400 animate-ping opacity-60" />
-                <span className="absolute top-5 right-1/3 w-3 h-3 rounded-full bg-purple-400 opacity-60 animate-pulse" />
-                <span className="absolute top-20 right-8 w-2 h-3 rounded-sm bg-sky-400 rotate-12 opacity-75" />
-                <span className="absolute top-24 left-10 w-2 h-2 rounded-full bg-amber-300 opacity-70 animate-bounce" />
+            <div
+                className="pointer-events-none absolute inset-0 overflow-hidden"
+                aria-hidden="true"
+            >
+                <span className="absolute top-3 left-8 h-2.5 w-2.5 animate-ping rounded-full bg-amber-400 opacity-75" />
+                <span className="absolute top-10 right-10 h-2 w-2 animate-pulse rounded-sm bg-indigo-500 opacity-80" />
+                <span className="absolute top-16 left-1/4 h-1.5 w-3 rotate-45 animate-bounce rounded-full bg-rose-400 opacity-70" />
+                <span className="absolute top-14 right-1/4 h-2 w-2 animate-ping rounded-full bg-emerald-400 opacity-60" />
+                <span className="absolute top-5 right-1/3 h-3 w-3 animate-pulse rounded-full bg-purple-400 opacity-60" />
+                <span className="absolute top-20 right-8 h-3 w-2 rotate-12 rounded-sm bg-sky-400 opacity-75" />
+                <span className="absolute top-24 left-10 h-2 w-2 animate-bounce rounded-full bg-amber-300 opacity-70" />
             </div>
 
             {/* Glowing Celebration Party Badge */}
-            <div className="relative mx-auto w-20 h-20 mb-5 flex items-center justify-center">
-                <div className="absolute inset-0 rounded-full bg-emerald-500/20 dark:bg-emerald-500/25 animate-ping" />
-                <div className="relative w-16 h-16 rounded-full bg-gradient-to-tr from-emerald-500 via-teal-500 to-emerald-400 text-white flex items-center justify-center shadow-lg shadow-emerald-500/30 animate-in zoom-in-75 duration-300">
-                    <PartyPopper className="w-8 h-8 animate-bounce" />
+            <div className="relative mx-auto mb-5 flex h-20 w-20 items-center justify-center">
+                <div className="absolute inset-0 animate-ping rounded-full bg-emerald-500/20 dark:bg-emerald-500/25" />
+                <div className="relative flex h-16 w-16 animate-in items-center justify-center rounded-full bg-gradient-to-tr from-emerald-500 via-teal-500 to-emerald-400 text-white shadow-lg shadow-emerald-500/30 duration-300 zoom-in-75">
+                    <PartyPopper className="h-8 w-8 animate-bounce" />
                 </div>
             </div>
 
             <Badge
                 variant="outline"
-                className="mb-3.5 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800 text-xs px-3 py-1 font-semibold"
+                className="mb-3.5 border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300"
             >
                 🎉 Submission Received
             </Badge>
 
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">
-                Thank You{submittedSummary?.name ? `, ${submittedSummary.name}` : ''}!
+            <h2 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
+                Thank You
+                {submittedSummary?.name ? `, ${submittedSummary.name}` : ''}!
             </h2>
 
-            <p className="text-sm sm:text-base text-muted-foreground max-w-md mx-auto mt-2 leading-relaxed">
-                {flash?.success ?? "Your kind words have officially made our day. Your testimonial has been submitted successfully!"}
+            <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base">
+                {flash?.success ??
+                    'Your kind words have officially made our day. Your testimonial has been submitted successfully!'}
             </p>
 
             {/* Submitted Testimonial Live Preview Card */}
             {submittedSummary && submittedSummary.testimonial && (
-                <div className="mt-6 p-4 sm:p-5 rounded-2xl border bg-muted/40 text-left space-y-3 shadow-xs animate-in fade-in-50 duration-300">
+                <div className="mt-6 animate-in space-y-3 rounded-2xl border bg-muted/40 p-4 text-left shadow-xs duration-300 fade-in-50 sm:p-5">
                     <div className="flex items-center justify-between">
                         {submittedSummary.rating ? (
                             <div className="flex items-center gap-1">
                                 {[1, 2, 3, 4, 5].map((star) => (
                                     <Star
                                         key={star}
-                                        className={`w-4 h-4 ${
-                                            star <= (submittedSummary.rating ?? 5)
+                                        className={`h-4 w-4 ${
+                                            star <=
+                                            (submittedSummary.rating ?? 5)
                                                 ? 'fill-amber-400 text-amber-400'
                                                 : 'text-muted-foreground/30'
                                         }`}
                                     />
                                 ))}
-                                <span className="text-xs font-semibold text-muted-foreground ml-1.5">
+                                <span className="ml-1.5 text-xs font-semibold text-muted-foreground">
                                     {submittedSummary.rating}.0
                                 </span>
                             </div>
                         ) : (
-                            <span className="text-xs font-semibold text-muted-foreground">Testimonial</span>
+                            <span className="text-xs font-semibold text-muted-foreground">
+                                Testimonial
+                            </span>
                         )}
-                        <Badge variant="secondary" className="text-[10px] font-medium">
+                        <Badge
+                            variant="secondary"
+                            className="text-[10px] font-medium"
+                        >
                             Live Preview
                         </Badge>
                     </div>
 
-                    <p className="text-sm italic leading-relaxed text-foreground/90">
+                    <p className="text-sm leading-relaxed text-foreground/90 italic">
                         "{submittedSummary.testimonial}"
                     </p>
 
-                    <div className="flex items-center gap-2.5 pt-2 border-t border-border/60">
+                    <div className="flex items-center gap-2.5 border-t border-border/60 pt-2">
                         {submittedSummary.previewUrl ? (
                             <img
                                 src={submittedSummary.previewUrl}
                                 alt={submittedSummary.name}
-                                className="w-8 h-8 rounded-full object-cover border"
+                                className="h-8 w-8 rounded-full border object-cover"
                             />
                         ) : (
-                            <div className="w-8 h-8 rounded-full bg-primary/10 text-primary font-bold text-xs flex items-center justify-center">
-                                {(submittedSummary.name || 'A').charAt(0).toUpperCase()}
+                            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">
+                                {(submittedSummary.name || 'A')
+                                    .charAt(0)
+                                    .toUpperCase()}
                             </div>
                         )}
                         <div className="min-w-0">
-                            <div className="text-xs font-semibold text-foreground truncate">
-                                {submittedSummary.name || 'Verified Contributor'}
+                            <div className="truncate text-xs font-semibold text-foreground">
+                                {submittedSummary.name ||
+                                    'Verified Contributor'}
                             </div>
                             {submittedSummary.company_name && (
-                                <div className="text-[11px] text-muted-foreground truncate">
+                                <div className="truncate text-[11px] text-muted-foreground">
                                     {submittedSummary.company_name}
                                 </div>
                             )}
@@ -472,12 +535,12 @@ export default function SpaceForm({ space, can_accept_testimonials }: PageProps)
             )}
 
             {/* Interactive Actions */}
-            <div className="mt-6 pt-2 flex flex-col sm:flex-row items-center justify-center gap-2.5">
+            <div className="mt-6 flex flex-col items-center justify-center gap-2.5 pt-2 sm:flex-row">
                 <Button
                     onClick={handleResetForAnother}
-                    className="w-full sm:w-auto font-medium"
+                    className="w-full font-medium sm:w-auto"
                 >
-                    <CheckCircle2 className="w-4 h-4 mr-2" />
+                    <CheckCircle2 className="mr-2 h-4 w-4" />
                     Submit another testimonial
                 </Button>
 
@@ -488,12 +551,12 @@ export default function SpaceForm({ space, can_accept_testimonials }: PageProps)
                 >
                     {copiedShareLink ? (
                         <>
-                            <Check className="w-4 h-4 mr-2 text-emerald-500" />
+                            <Check className="mr-2 h-4 w-4 text-emerald-500" />
                             Link Copied!
                         </>
                     ) : (
                         <>
-                            <Copy className="w-4 h-4 mr-2" />
+                            <Copy className="mr-2 h-4 w-4" />
                             Share Space Link
                         </>
                     )}
@@ -505,9 +568,13 @@ export default function SpaceForm({ space, can_accept_testimonials }: PageProps)
     // Standalone Thank You celebratory screen fallback (if direct navigation or page refresh)
     if ((hasSubmitted && !showCelebrationModal) || flash?.success) {
         return (
-            <div className={`min-h-screen flex items-center justify-center p-4 sm:p-6 transition-colors duration-200 ${currentTheme.wrapper}`}>
+            <div
+                className={`flex min-h-screen items-center justify-center p-4 transition-colors duration-200 sm:p-6 ${currentTheme.wrapper}`}
+            >
                 <Head title={`Thank You — ${space.title}`} />
-                <Card className={`max-w-xl w-full border ${currentTheme.card} shadow-xl`}>
+                <Card
+                    className={`w-full max-w-xl border ${currentTheme.card} shadow-xl`}
+                >
                     {renderCelebrationView(false)}
                 </Card>
             </div>
@@ -517,15 +584,21 @@ export default function SpaceForm({ space, can_accept_testimonials }: PageProps)
     // Capacity limit reached banner
     if (!can_accept_testimonials) {
         return (
-            <div className={`min-h-screen flex items-center justify-center p-4 sm:p-6 transition-colors duration-200 ${currentTheme.wrapper}`}>
+            <div
+                className={`flex min-h-screen items-center justify-center p-4 transition-colors duration-200 sm:p-6 ${currentTheme.wrapper}`}
+            >
                 <Head title={space.title} />
-                <Card className={`max-w-md w-full text-center p-8 ${currentTheme.card}`}>
-                    <div className="mx-auto w-12 h-12 rounded-full bg-amber-100 dark:bg-amber-950/60 flex items-center justify-center text-amber-600 dark:text-amber-400 mb-4">
-                        <Lock className="w-6 h-6" />
+                <Card
+                    className={`w-full max-w-md p-8 text-center ${currentTheme.card}`}
+                >
+                    <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-amber-100 text-amber-600 dark:bg-amber-950/60 dark:text-amber-400">
+                        <Lock className="h-6 w-6" />
                     </div>
-                    <h1 className="text-xl font-bold mb-2">{space.title}</h1>
-                    <p className={`text-sm mb-4 ${currentTheme.muted}`}>
-                        This space has reached its maximum testimonial collection limit and is currently not accepting new submissions.
+                    <h1 className="mb-2 text-xl font-bold">{space.title}</h1>
+                    <p className={`mb-4 text-sm ${currentTheme.muted}`}>
+                        This space has reached its maximum testimonial
+                        collection limit and is currently not accepting new
+                        submissions.
                     </p>
                 </Card>
             </div>
@@ -533,29 +606,37 @@ export default function SpaceForm({ space, can_accept_testimonials }: PageProps)
     }
 
     return (
-        <div className={`relative min-h-screen py-12 sm:py-20 px-4 sm:px-6 transition-colors duration-300 overflow-hidden ${currentTheme.wrapper}`}>
+        <div
+            className={`relative min-h-screen overflow-hidden px-4 py-12 transition-colors duration-300 sm:px-6 sm:py-20 ${currentTheme.wrapper}`}
+        >
             <Head title={space.title} />
 
             {/* Atmospheric Ambient Glow Mesh */}
             <div
-                className={`absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-80 pointer-events-none opacity-40 blur-3xl -z-0 ${currentTheme.glow}`}
+                className={`pointer-events-none absolute top-0 left-1/2 -z-0 h-80 w-full max-w-4xl -translate-x-1/2 opacity-40 blur-3xl ${currentTheme.glow}`}
                 aria-hidden="true"
             />
 
-            <div className="relative z-10 max-w-2xl mx-auto">
+            <div className="relative z-10 mx-auto max-w-2xl">
                 {/* Header Section */}
-                <div className="text-center mb-8 sm:mb-10">
-                    <div className="inline-flex items-center justify-center gap-2 mb-3">
-                        <span className={`inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full border shadow-xs ${currentTheme.badge}`}>
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                <div className="mb-8 text-center sm:mb-10">
+                    <div className="mb-3 inline-flex items-center justify-center gap-2">
+                        <span
+                            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold shadow-xs ${currentTheme.badge}`}
+                        >
+                            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
                             Verified Collection Space
                         </span>
                     </div>
-                    <h1 className={`text-3xl sm:text-4xl font-extrabold tracking-tight mb-3 ${currentTheme.heading}`}>
+                    <h1
+                        className={`mb-3 text-3xl font-extrabold tracking-tight sm:text-4xl ${currentTheme.heading}`}
+                    >
                         {space.title}
                     </h1>
                     {space.subtitle && (
-                        <p className={`text-base sm:text-lg leading-relaxed max-w-xl mx-auto ${currentTheme.muted}`}>
+                        <p
+                            className={`mx-auto max-w-xl text-base leading-relaxed sm:text-lg ${currentTheme.muted}`}
+                        >
                             {space.subtitle}
                         </p>
                     )}
@@ -563,15 +644,21 @@ export default function SpaceForm({ space, can_accept_testimonials }: PageProps)
 
                 {/* Guiding Question / Prompt Banner */}
                 {space.ask && (
-                    <div className={`mb-8 p-4 sm:p-5 rounded-2xl border flex items-start gap-3.5 shadow-xs backdrop-blur-xs ${currentTheme.askBanner}`}>
-                        <div className="p-2 rounded-xl bg-background/60 shadow-xs shrink-0 mt-0.5">
-                            <Sparkles className={`w-4 h-4 ${currentTheme.accent}`} />
+                    <div
+                        className={`mb-8 flex items-start gap-3.5 rounded-2xl border p-4 shadow-xs backdrop-blur-xs sm:p-5 ${currentTheme.askBanner}`}
+                    >
+                        <div className="mt-0.5 shrink-0 rounded-xl bg-background/60 p-2 shadow-xs">
+                            <Sparkles
+                                className={`h-4 w-4 ${currentTheme.accent}`}
+                            />
                         </div>
                         <div>
-                            <span className={`text-xs font-semibold uppercase tracking-wider block mb-1 opacity-90 ${currentTheme.askBannerTitle}`}>
+                            <span
+                                className={`mb-1 block text-xs font-semibold tracking-wider uppercase opacity-90 ${currentTheme.askBannerTitle}`}
+                            >
                                 What we would love to know:
                             </span>
-                            <p className="text-sm sm:text-base font-medium leading-relaxed">
+                            <p className="text-sm leading-relaxed font-medium sm:text-base">
                                 {space.ask}
                             </p>
                         </div>
@@ -579,7 +666,9 @@ export default function SpaceForm({ space, can_accept_testimonials }: PageProps)
                 )}
 
                 {/* Main Submission Form */}
-                <Card className={`overflow-hidden border shadow-xl ${currentTheme.card}`}>
+                <Card
+                    className={`overflow-hidden border shadow-xl ${currentTheme.card}`}
+                >
                     <CardContent className="p-6 sm:p-8">
                         <form onSubmit={handleSubmit} className="space-y-6">
                             {/* Spam Honeypot (must stay empty) */}
@@ -587,7 +676,9 @@ export default function SpaceForm({ space, can_accept_testimonials }: PageProps)
                                 type="text"
                                 name="website_hp"
                                 value={data.website_hp}
-                                onChange={(e) => setData('website_hp', e.target.value)}
+                                onChange={(e) =>
+                                    setData('website_hp', e.target.value)
+                                }
                                 style={{ display: 'none' }}
                                 tabIndex={-1}
                                 autoComplete="off"
@@ -598,31 +689,55 @@ export default function SpaceForm({ space, can_accept_testimonials }: PageProps)
                             {space.rating_enabled && (
                                 <div className="space-y-2.5">
                                     <div className="flex items-center justify-between">
-                                        <Label className={`text-sm font-semibold ${currentTheme.label}`}>
-                                            Your Rating <span className="text-rose-500">*</span>
+                                        <Label
+                                            className={`text-sm font-semibold ${currentTheme.label}`}
+                                        >
+                                            Your Rating{' '}
+                                            <span className="text-rose-500">
+                                                *
+                                            </span>
                                         </Label>
                                         {(hoverRating ?? data.rating) && (
-                                            <span className={`text-xs font-semibold px-2.5 py-0.5 rounded-full border shadow-xs transition-all ${currentTheme.badge}`}>
-                                                {RATING_DESCRIPTIONS[hoverRating ?? data.rating ?? 5]}
+                                            <span
+                                                className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold shadow-xs transition-all ${currentTheme.badge}`}
+                                            >
+                                                {
+                                                    RATING_DESCRIPTIONS[
+                                                        hoverRating ??
+                                                            data.rating ??
+                                                            5
+                                                    ]
+                                                }
                                             </span>
                                         )}
                                     </div>
                                     <div className="flex items-center gap-1.5">
                                         {[1, 2, 3, 4, 5].map((star) => {
-                                            const isActive = (hoverRating ?? data.rating ?? 0) >= star;
+                                            const isActive =
+                                                (hoverRating ??
+                                                    data.rating ??
+                                                    0) >= star;
                                             return (
                                                 <button
                                                     key={star}
                                                     type="button"
-                                                    onClick={() => setData('rating', star)}
-                                                    onMouseEnter={() => setHoverRating(star)}
-                                                    onMouseLeave={() => setHoverRating(null)}
-                                                    className="p-1.5 rounded-lg transition-transform hover:scale-125 active:scale-95 focus:outline-none focus:ring-2 focus:ring-amber-400"
+                                                    onClick={() =>
+                                                        setData('rating', star)
+                                                    }
+                                                    onMouseEnter={() =>
+                                                        setHoverRating(star)
+                                                    }
+                                                    onMouseLeave={() =>
+                                                        setHoverRating(null)
+                                                    }
+                                                    className="rounded-lg p-1.5 transition-transform hover:scale-125 focus:ring-2 focus:ring-amber-400 focus:outline-none active:scale-95"
                                                     aria-label={`Rate ${star} out of 5 stars`}
                                                 >
                                                     <Star
-                                                        className={`w-7 h-7 sm:w-8 sm:h-8 transition-colors ${
-                                                            isActive ? currentTheme.starActive : currentTheme.starInactive
+                                                        className={`h-7 w-7 transition-colors sm:h-8 sm:w-8 ${
+                                                            isActive
+                                                                ? currentTheme.starActive
+                                                                : currentTheme.starInactive
                                                         }`}
                                                     />
                                                 </button>
@@ -635,25 +750,35 @@ export default function SpaceForm({ space, can_accept_testimonials }: PageProps)
 
                             {/* Testimonial Textarea */}
                             <div className="space-y-2">
-                                <div className="flex justify-between items-center">
-                                    <Label htmlFor="testimonial" className={`text-sm font-semibold ${currentTheme.label}`}>
-                                        Your Testimonial <span className="text-rose-500">*</span>
+                                <div className="flex items-center justify-between">
+                                    <Label
+                                        htmlFor="testimonial"
+                                        className={`text-sm font-semibold ${currentTheme.label}`}
+                                    >
+                                        Your Testimonial{' '}
+                                        <span className="text-rose-500">*</span>
                                     </Label>
-                                    <span className={`font-mono text-xs ${data.testimonial.length > 4500 ? 'text-amber-500 font-semibold' : currentTheme.muted}`}>
+                                    <span
+                                        className={`font-mono text-xs ${data.testimonial.length > 4500 ? 'font-semibold text-amber-500' : currentTheme.muted}`}
+                                    >
                                         {data.testimonial.length} / 5000
                                     </span>
                                 </div>
                                 <Textarea
                                     id="testimonial"
                                     value={data.testimonial}
-                                    onChange={(e) => setData('testimonial', e.target.value)}
+                                    onChange={(e) =>
+                                        setData('testimonial', e.target.value)
+                                    }
                                     placeholder="Write your review here. What problems did this solve for you? What was your overall experience?"
                                     className={`min-h-[140px] text-base leading-relaxed ${currentTheme.input}`}
                                     maxLength={5000}
                                     required
                                 />
-                                <div className="flex justify-between items-center text-xs pt-0.5">
-                                    <span className={`text-[11px] ${currentTheme.muted}`}>
+                                <div className="flex items-center justify-between pt-0.5 text-xs">
+                                    <span
+                                        className={`text-[11px] ${currentTheme.muted}`}
+                                    >
                                         {data.testimonial.length === 0
                                             ? 'Tip: Share specific results, features you loved, or how it helped.'
                                             : data.testimonial.length < 60
@@ -665,17 +790,23 @@ export default function SpaceForm({ space, can_accept_testimonials }: PageProps)
                             </div>
 
                             {/* Respondent Profile Info */}
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                                 {/* Name */}
                                 <div className="space-y-1.5">
-                                    <Label htmlFor="name" className={`text-sm font-semibold ${currentTheme.label}`}>
-                                        Your Name <span className="text-rose-500">*</span>
+                                    <Label
+                                        htmlFor="name"
+                                        className={`text-sm font-semibold ${currentTheme.label}`}
+                                    >
+                                        Your Name{' '}
+                                        <span className="text-rose-500">*</span>
                                     </Label>
                                     <Input
                                         id="name"
                                         type="text"
                                         value={data.name}
-                                        onChange={(e) => setData('name', e.target.value)}
+                                        onChange={(e) =>
+                                            setData('name', e.target.value)
+                                        }
                                         placeholder="Jane Doe"
                                         className={currentTheme.input}
                                         required
@@ -686,18 +817,28 @@ export default function SpaceForm({ space, can_accept_testimonials }: PageProps)
                                 {/* Email */}
                                 <div className="space-y-1.5">
                                     <div className="flex items-center justify-between">
-                                        <Label htmlFor="email" className={`text-sm font-semibold ${currentTheme.label}`}>
-                                            Your Email <span className="text-rose-500">*</span>
+                                        <Label
+                                            htmlFor="email"
+                                            className={`text-sm font-semibold ${currentTheme.label}`}
+                                        >
+                                            Your Email{' '}
+                                            <span className="text-rose-500">
+                                                *
+                                            </span>
                                         </Label>
-                                        <span className={`text-[11px] flex items-center gap-1 ${currentTheme.muted}`}>
-                                            <Lock className="w-3 h-3" /> Private
+                                        <span
+                                            className={`flex items-center gap-1 text-[11px] ${currentTheme.muted}`}
+                                        >
+                                            <Lock className="h-3 w-3" /> Private
                                         </span>
                                     </div>
                                     <Input
                                         id="email"
                                         type="email"
                                         value={data.email}
-                                        onChange={(e) => setData('email', e.target.value)}
+                                        onChange={(e) =>
+                                            setData('email', e.target.value)
+                                        }
                                         placeholder="jane@example.com"
                                         className={currentTheme.input}
                                         required
@@ -708,38 +849,68 @@ export default function SpaceForm({ space, can_accept_testimonials }: PageProps)
                                 {/* Optional Company Name */}
                                 {isCompanyEnabled && (
                                     <div className="space-y-1.5">
-                                        <Label htmlFor="company_name" className={`text-sm font-semibold ${currentTheme.label}`}>
-                                            Company / Title {isCompanyRequired && <span className="text-rose-500">*</span>}
+                                        <Label
+                                            htmlFor="company_name"
+                                            className={`text-sm font-semibold ${currentTheme.label}`}
+                                        >
+                                            Company / Title{' '}
+                                            {isCompanyRequired && (
+                                                <span className="text-rose-500">
+                                                    *
+                                                </span>
+                                            )}
                                         </Label>
                                         <Input
                                             id="company_name"
                                             type="text"
                                             value={data.company_name}
-                                            onChange={(e) => setData('company_name', e.target.value)}
+                                            onChange={(e) =>
+                                                setData(
+                                                    'company_name',
+                                                    e.target.value,
+                                                )
+                                            }
                                             placeholder="Acme Inc. / Founder"
                                             className={currentTheme.input}
                                             required={isCompanyRequired}
                                         />
-                                        <InputError message={errors.company_name} />
+                                        <InputError
+                                            message={errors.company_name}
+                                        />
                                     </div>
                                 )}
 
                                 {/* Optional Social URL */}
                                 {isSocialEnabled && (
                                     <div className="space-y-1.5">
-                                        <Label htmlFor="social_url" className={`text-sm font-semibold ${currentTheme.label}`}>
-                                            Social Profile URL {isSocialRequired && <span className="text-rose-500">*</span>}
+                                        <Label
+                                            htmlFor="social_url"
+                                            className={`text-sm font-semibold ${currentTheme.label}`}
+                                        >
+                                            Social Profile URL{' '}
+                                            {isSocialRequired && (
+                                                <span className="text-rose-500">
+                                                    *
+                                                </span>
+                                            )}
                                         </Label>
                                         <Input
                                             id="social_url"
                                             type="url"
                                             value={data.social_url}
-                                            onChange={(e) => setData('social_url', e.target.value)}
+                                            onChange={(e) =>
+                                                setData(
+                                                    'social_url',
+                                                    e.target.value,
+                                                )
+                                            }
                                             placeholder="https://x.com/janedoe or LinkedIn"
                                             className={currentTheme.input}
                                             required={isSocialRequired}
                                         />
-                                        <InputError message={errors.social_url} />
+                                        <InputError
+                                            message={errors.social_url}
+                                        />
                                     </div>
                                 )}
                             </div>
@@ -747,22 +918,32 @@ export default function SpaceForm({ space, can_accept_testimonials }: PageProps)
                             {/* Optional Profile Photo */}
                             {isPhotoEnabled && (
                                 <div className="space-y-2 pt-1">
-                                    <Label className={`text-sm font-semibold ${currentTheme.label}`}>
-                                        Profile Photo {isPhotoRequired && <span className="text-rose-500">*</span>}
+                                    <Label
+                                        className={`text-sm font-semibold ${currentTheme.label}`}
+                                    >
+                                        Profile Photo{' '}
+                                        {isPhotoRequired && (
+                                            <span className="text-rose-500">
+                                                *
+                                            </span>
+                                        )}
                                     </Label>
 
                                     {previewUrl ? (
-                                        <div className="flex items-center gap-4 p-3 rounded-lg border bg-slate-50 dark:bg-zinc-800/50">
+                                        <div className="flex items-center gap-4 rounded-lg border bg-slate-50 p-3 dark:bg-zinc-800/50">
                                             <img
                                                 src={previewUrl}
                                                 alt="Preview"
-                                                className="w-14 h-14 rounded-full object-cover border shadow-sm"
+                                                className="h-14 w-14 rounded-full border object-cover shadow-sm"
                                             />
-                                            <div className="flex-1 min-w-0">
-                                                <p className="text-xs font-medium truncate">
-                                                    {data.profile_photo?.name ?? 'Photo selected'}
+                                            <div className="min-w-0 flex-1">
+                                                <p className="truncate text-xs font-medium">
+                                                    {data.profile_photo?.name ??
+                                                        'Photo selected'}
                                                 </p>
-                                                <p className={`text-[11px] ${currentTheme.muted}`}>
+                                                <p
+                                                    className={`text-[11px] ${currentTheme.muted}`}
+                                                >
                                                     JPG, PNG, or WebP (max 2MB)
                                                 </p>
                                             </div>
@@ -771,18 +952,23 @@ export default function SpaceForm({ space, can_accept_testimonials }: PageProps)
                                                 variant="ghost"
                                                 size="sm"
                                                 onClick={handleRemovePhoto}
-                                                className="text-rose-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40"
+                                                className="text-rose-500 hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/40"
                                             >
-                                                <X className="w-4 h-4 mr-1" /> Remove
+                                                <X className="mr-1 h-4 w-4" />{' '}
+                                                Remove
                                             </Button>
                                         </div>
                                     ) : (
-                                        <label className={`border-2 border-dashed rounded-xl p-5 flex flex-col items-center justify-center cursor-pointer transition-colors ${currentTheme.photoCard}`}>
-                                            <Camera className="w-8 h-8 opacity-60 mb-2" />
-                                            <span className="text-xs sm:text-sm font-medium">
+                                        <label
+                                            className={`flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed p-5 transition-colors ${currentTheme.photoCard}`}
+                                        >
+                                            <Camera className="mb-2 h-8 w-8 opacity-60" />
+                                            <span className="text-xs font-medium sm:text-sm">
                                                 Upload your photo
                                             </span>
-                                            <span className={`text-[11px] mt-0.5 ${currentTheme.muted}`}>
+                                            <span
+                                                className={`mt-0.5 text-[11px] ${currentTheme.muted}`}
+                                            >
                                                 JPG, PNG or WebP up to 2MB
                                             </span>
                                             <input
@@ -794,26 +980,50 @@ export default function SpaceForm({ space, can_accept_testimonials }: PageProps)
                                             />
                                         </label>
                                     )}
-                                    <InputError message={photoError || errors.profile_photo} />
+                                    <InputError
+                                        message={
+                                            photoError || errors.profile_photo
+                                        }
+                                    />
                                 </div>
                             )}
 
                             {/* Mandatory Consent Checkbox */}
                             <div className="pt-2">
-                                <div className={`flex items-start space-x-3 p-3.5 rounded-lg border ${currentTheme.consentBox}`}>
+                                <div
+                                    className={`flex items-start space-x-3 rounded-lg border p-3.5 ${currentTheme.consentBox}`}
+                                >
                                     <Checkbox
                                         id="consent"
                                         checked={data.consent_given}
-                                        onCheckedChange={(checked) => setData('consent_given', checked === true)}
+                                        onCheckedChange={(checked) =>
+                                            setData(
+                                                'consent_given',
+                                                checked === true,
+                                            )
+                                        }
                                         className={`mt-0.5 ${currentTheme.checkbox}`}
                                         required
                                     />
                                     <div className="space-y-0.5">
-                                        <Label htmlFor="consent" className={`text-xs sm:text-sm font-medium leading-snug cursor-pointer ${currentTheme.consentLabel}`}>
-                                            I grant permission for this testimonial to be displayed publicly. <span className="text-rose-500">*</span>
+                                        <Label
+                                            htmlFor="consent"
+                                            className={`cursor-pointer text-xs leading-snug font-medium sm:text-sm ${currentTheme.consentLabel}`}
+                                        >
+                                            I grant permission for this
+                                            testimonial to be displayed
+                                            publicly.{' '}
+                                            <span className="text-rose-500">
+                                                *
+                                            </span>
                                         </Label>
-                                        <p className={`text-[11px] leading-relaxed ${currentTheme.consentDesc}`}>
-                                            Your testimonial may appear on public websites and marketing materials. Your email address will never be shared.
+                                        <p
+                                            className={`text-[11px] leading-relaxed ${currentTheme.consentDesc}`}
+                                        >
+                                            Your testimonial may appear on
+                                            public websites and marketing
+                                            materials. Your email address will
+                                            never be shared.
                                         </p>
                                     </div>
                                 </div>
@@ -825,9 +1035,9 @@ export default function SpaceForm({ space, can_accept_testimonials }: PageProps)
                                 <Button
                                     type="submit"
                                     disabled={processing || !data.consent_given}
-                                    className={`w-full py-5 text-base rounded-xl transition-all font-semibold ${
+                                    className={`w-full rounded-xl py-5 text-base font-semibold transition-all ${
                                         !data.consent_given || processing
-                                            ? 'opacity-40 cursor-not-allowed bg-slate-200 text-slate-500 hover:bg-slate-200 dark:bg-zinc-800 dark:text-zinc-500 border border-dashed border-slate-300 dark:border-zinc-700 shadow-none'
+                                            ? 'cursor-not-allowed border border-dashed border-slate-300 bg-slate-200 text-slate-500 opacity-40 shadow-none hover:bg-slate-200 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-500'
                                             : `${currentTheme.button} cursor-pointer`
                                     }`}
                                 >
@@ -835,14 +1045,17 @@ export default function SpaceForm({ space, can_accept_testimonials }: PageProps)
                                         'Submitting your testimonial...'
                                     ) : (
                                         <>
-                                            <Check className="w-4 h-4 mr-2" />
+                                            <Check className="mr-2 h-4 w-4" />
                                             Send Testimonial
                                         </>
                                     )}
                                 </Button>
                                 {!data.consent_given && (
-                                    <p className={`text-center text-xs pt-0.5 ${currentTheme.muted}`}>
-                                        Please grant permission above to submit your testimonial.
+                                    <p
+                                        className={`pt-0.5 text-center text-xs ${currentTheme.muted}`}
+                                    >
+                                        Please grant permission above to submit
+                                        your testimonial.
                                     </p>
                                 )}
                             </div>
@@ -851,24 +1064,35 @@ export default function SpaceForm({ space, can_accept_testimonials }: PageProps)
                 </Card>
 
                 {/* Trust & Security Footer */}
-                <div className="text-center mt-10 space-y-2.5">
-                    <div className={`inline-flex items-center gap-2.5 text-xs px-3.5 py-1.5 rounded-full border bg-background/50 backdrop-blur-xs ${currentTheme.muted}`}>
+                <div className="mt-10 space-y-2.5 text-center">
+                    <div
+                        className={`inline-flex items-center gap-2.5 rounded-full border bg-background/50 px-3.5 py-1.5 text-xs backdrop-blur-xs ${currentTheme.muted}`}
+                    >
                         <span className="flex items-center gap-1">
-                            <Lock className="w-3 h-3 text-emerald-500" /> 256-bit Encrypted
+                            <Lock className="h-3 w-3 text-emerald-500" />{' '}
+                            256-bit Encrypted
                         </span>
                         <span>•</span>
                         <span>Spam Protected</span>
                         <span>•</span>
                         <span>No Account Needed</span>
                     </div>
-                    <p className={`text-xs flex items-center justify-center gap-1.5 ${currentTheme.muted}`}>
-                        Powered by <span className="font-semibold text-foreground/80">Testimonials SaaS</span>
+                    <p
+                        className={`flex items-center justify-center gap-1.5 text-xs ${currentTheme.muted}`}
+                    >
+                        Powered by{' '}
+                        <span className="font-semibold text-foreground/80">
+                            Testimonials SaaS
+                        </span>
                     </p>
                 </div>
 
                 {/* Success Celebratory Modal Dialog Popup */}
-                <Dialog open={showCelebrationModal} onOpenChange={setShowCelebrationModal}>
-                    <DialogContent className="sm:max-w-xl p-0 overflow-hidden border bg-background/95 backdrop-blur-md shadow-2xl">
+                <Dialog
+                    open={showCelebrationModal}
+                    onOpenChange={setShowCelebrationModal}
+                >
+                    <DialogContent className="overflow-hidden border bg-background/95 p-0 shadow-2xl backdrop-blur-md sm:max-w-xl">
                         {renderCelebrationView(true)}
                     </DialogContent>
                 </Dialog>

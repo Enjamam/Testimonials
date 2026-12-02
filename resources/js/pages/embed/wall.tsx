@@ -1,5 +1,11 @@
 import { Head } from '@inertiajs/react';
-import { ChevronLeft, ChevronRight, ExternalLink, Heart, Star } from 'lucide-react';
+import {
+    ChevronLeft,
+    ChevronRight,
+    ExternalLink,
+    Heart,
+    Star,
+} from 'lucide-react';
 import React, { useRef } from 'react';
 
 interface TestimonialData {
@@ -45,7 +51,10 @@ export default function EmbedWall({ space, config, testimonials }: Props) {
     const scrollCarousel = (direction: 'left' | 'right') => {
         if (carouselRef.current) {
             const scrollAmount = direction === 'left' ? -340 : 340;
-            carouselRef.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+            carouselRef.current.scrollBy({
+                left: scrollAmount,
+                behavior: 'smooth',
+            });
         }
     };
 
@@ -60,7 +69,9 @@ export default function EmbedWall({ space, config, testimonials }: Props) {
     }, [isDark]);
 
     const cardRadius = config.display_options?.card_radius || 'rounded-2xl';
-    const cardShadow = config.display_options?.card_shadow || (isDark ? 'shadow-md' : 'shadow-xs');
+    const cardShadow =
+        config.display_options?.card_shadow ||
+        (isDark ? 'shadow-md' : 'shadow-xs');
     const cardBg = isDark
         ? `bg-zinc-900/90 border-zinc-800 text-zinc-100 ${cardShadow}`
         : `bg-white border-slate-200 text-slate-900 ${cardShadow}`;
@@ -69,19 +80,19 @@ export default function EmbedWall({ space, config, testimonials }: Props) {
     const isWhiteBg = Boolean(
         config.background_color &&
         (config.background_color === '#ffffff' ||
-         config.background_color === '#fff' ||
-         config.background_color.toLowerCase() === 'rgb(255, 255, 255)')
+            config.background_color === '#fff' ||
+            config.background_color.toLowerCase() === 'rgb(255, 255, 255)'),
     );
 
     const hasCustomBg = Boolean(
         config.background_color &&
         config.background_color !== 'transparent' &&
-        (!isDark || !isWhiteBg)
+        (!isDark || !isWhiteBg),
     );
 
     return (
         <div
-            className={`w-full p-4 sm:p-6 transition-colors duration-200 ${
+            className={`w-full p-4 transition-colors duration-200 sm:p-6 ${
                 hasCustomBg
                     ? ''
                     : isDark
@@ -89,14 +100,16 @@ export default function EmbedWall({ space, config, testimonials }: Props) {
                       : 'bg-transparent text-slate-900'
             }`}
             style={{
-                backgroundColor: hasCustomBg ? config.background_color! : 'transparent',
+                backgroundColor: hasCustomBg
+                    ? config.background_color!
+                    : 'transparent',
             }}
         >
             <Head title={`${space.title} — Wall of Love`} />
 
             {testimonials.length === 0 ? (
                 <div className="flex flex-col items-center justify-center p-12 text-center">
-                    <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-rose-100 dark:bg-rose-950/50 text-rose-500 mb-3">
+                    <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-rose-100 text-rose-500 dark:bg-rose-950/50">
                         <Heart className="h-6 w-6" />
                     </div>
                     <p className={`text-sm font-medium ${mutedText}`}>
@@ -105,12 +118,12 @@ export default function EmbedWall({ space, config, testimonials }: Props) {
                 </div>
             ) : config.layout === 'carousel' ? (
                 /* Carousel Layout */
-                <div className="relative group max-w-7xl mx-auto py-2">
+                <div className="group relative mx-auto max-w-7xl py-2">
                     {/* Carousel Nav Arrows */}
                     <button
                         type="button"
                         onClick={() => scrollCarousel('left')}
-                        className="absolute -left-3 top-1/2 -translate-y-1/2 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white dark:bg-zinc-800 border shadow-md text-foreground opacity-80 hover:opacity-100 transition-opacity"
+                        className="absolute top-1/2 -left-3 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border bg-white text-foreground opacity-80 shadow-md transition-opacity hover:opacity-100 dark:bg-zinc-800"
                         aria-label="Previous testimonials"
                     >
                         <ChevronLeft className="h-5 w-5" />
@@ -119,7 +132,7 @@ export default function EmbedWall({ space, config, testimonials }: Props) {
                     <button
                         type="button"
                         onClick={() => scrollCarousel('right')}
-                        className="absolute -right-3 top-1/2 -translate-y-1/2 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white dark:bg-zinc-800 border shadow-md text-foreground opacity-80 hover:opacity-100 transition-opacity"
+                        className="absolute top-1/2 -right-3 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border bg-white text-foreground opacity-80 shadow-md transition-opacity hover:opacity-100 dark:bg-zinc-800"
                         aria-label="Next testimonials"
                     >
                         <ChevronRight className="h-5 w-5" />
@@ -127,19 +140,110 @@ export default function EmbedWall({ space, config, testimonials }: Props) {
 
                     <div
                         ref={carouselRef}
-                        className="flex gap-4 overflow-x-auto pb-4 scroll-smooth snap-x snap-mandatory scrollbar-none px-2"
-                        style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+                        className="flex snap-x snap-mandatory scrollbar-none gap-4 overflow-x-auto scroll-smooth px-2 pb-4"
+                        style={{
+                            scrollbarWidth: 'none',
+                            msOverflowStyle: 'none',
+                        }}
                     >
                         {testimonials.map((item) => (
                             <div
                                 key={item.id}
-                                className={`w-[300px] sm:w-[340px] shrink-0 snap-start ${cardRadius} border p-5 flex flex-col justify-between ${cardBg} ${
-                                    config.animation_enabled ? 'transition-transform duration-200 hover:-translate-y-1' : ''
+                                className={`w-[300px] shrink-0 snap-start sm:w-[340px] ${cardRadius} flex flex-col justify-between border p-5 ${cardBg} ${
+                                    config.animation_enabled
+                                        ? 'transition-transform duration-200 hover:-translate-y-1'
+                                        : ''
                                 }`}
                             >
                                 <div className="space-y-3">
                                     {/* Star Rating */}
-                                    {config.display_options.show_rating && item.rating && (
+                                    {config.display_options.show_rating &&
+                                        item.rating && (
+                                            <div className="flex items-center gap-1">
+                                                {[1, 2, 3, 4, 5].map((star) => (
+                                                    <Star
+                                                        key={star}
+                                                        className={`h-4 w-4 ${
+                                                            star <= item.rating!
+                                                                ? 'fill-amber-400 text-amber-400'
+                                                                : 'text-slate-300 dark:text-zinc-700'
+                                                        }`}
+                                                    />
+                                                ))}
+                                            </div>
+                                        )}
+
+                                    {/* Testimonial Quote */}
+                                    <p className="text-sm leading-relaxed whitespace-pre-wrap">
+                                        "{item.testimonial}"
+                                    </p>
+                                </div>
+
+                                {/* Author Profile Footer */}
+                                <div className="mt-2 flex items-center gap-3 border-t border-border/50 pt-4">
+                                    {config.display_options
+                                        .show_profile_photo &&
+                                        (item.profile_photo_path ? (
+                                            <img
+                                                src={`/storage/${item.profile_photo_path}`}
+                                                alt={item.name}
+                                                className="h-10 w-10 rounded-full border object-cover"
+                                            />
+                                        ) : (
+                                            <div className="flex h-10 w-10 items-center justify-center rounded-full border bg-primary/10 text-xs font-bold text-primary">
+                                                {item.name
+                                                    .charAt(0)
+                                                    .toUpperCase()}
+                                            </div>
+                                        ))}
+
+                                    <div className="min-w-0 flex-1">
+                                        <div className="flex items-center gap-1.5">
+                                            <span className="truncate text-sm font-semibold">
+                                                {item.name}
+                                            </span>
+                                            {item.social_url && (
+                                                <a
+                                                    href={item.social_url}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="text-primary hover:opacity-80"
+                                                >
+                                                    <ExternalLink className="h-3 w-3" />
+                                                </a>
+                                            )}
+                                        </div>
+                                        {config.display_options
+                                            .show_company_name &&
+                                            item.company_name && (
+                                                <p
+                                                    className={`truncate text-xs ${mutedText}`}
+                                                >
+                                                    {item.company_name}
+                                                </p>
+                                            )}
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            ) : (
+                /* Uniform Responsive Grid Layout (Equal Card Heights) */
+                <div className="mx-auto grid max-w-7xl grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                    {testimonials.map((item) => (
+                        <div
+                            key={item.id}
+                            className={`${cardRadius} flex h-full min-h-[200px] flex-col justify-between border p-5 ${cardBg} ${
+                                config.animation_enabled
+                                    ? 'transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md'
+                                    : ''
+                            }`}
+                        >
+                            <div className="flex flex-1 flex-col space-y-3">
+                                {/* Rating */}
+                                {config.display_options.show_rating &&
+                                    item.rating && (
                                         <div className="flex items-center gap-1">
                                             {[1, 2, 3, 4, 5].map((star) => (
                                                 <Star
@@ -154,103 +258,32 @@ export default function EmbedWall({ space, config, testimonials }: Props) {
                                         </div>
                                     )}
 
-                                    {/* Testimonial Quote */}
-                                    <p className="text-sm leading-relaxed whitespace-pre-wrap">
-                                        "{item.testimonial}"
-                                    </p>
-                                </div>
-
-                                {/* Author Profile Footer */}
-                                <div className="flex items-center gap-3 pt-4 mt-2 border-t border-border/50">
-                                    {config.display_options.show_profile_photo && (
-                                        item.profile_photo_path ? (
-                                            <img
-                                                src={`/storage/${item.profile_photo_path}`}
-                                                alt={item.name}
-                                                className="h-10 w-10 rounded-full object-cover border"
-                                            />
-                                        ) : (
-                                            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary font-bold text-xs border">
-                                                {item.name.charAt(0).toUpperCase()}
-                                            </div>
-                                        )
-                                    )}
-
-                                    <div className="min-w-0 flex-1">
-                                        <div className="flex items-center gap-1.5">
-                                            <span className="font-semibold text-sm truncate">{item.name}</span>
-                                            {item.social_url && (
-                                                <a
-                                                    href={item.social_url}
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                    className="text-primary hover:opacity-80"
-                                                >
-                                                    <ExternalLink className="h-3 w-3" />
-                                                </a>
-                                            )}
-                                        </div>
-                                        {config.display_options.show_company_name && item.company_name && (
-                                            <p className={`text-xs truncate ${mutedText}`}>{item.company_name}</p>
-                                        )}
-                                    </div>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            ) : (
-                /* Uniform Responsive Grid Layout (Equal Card Heights) */
-                <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
-                    {testimonials.map((item) => (
-                        <div
-                            key={item.id}
-                            className={`${cardRadius} border p-5 flex flex-col justify-between h-full min-h-[200px] ${cardBg} ${
-                                config.animation_enabled ? 'transition-all duration-200 hover:shadow-md hover:-translate-y-0.5' : ''
-                            }`}
-                        >
-                            <div className="space-y-3 flex-1 flex flex-col">
-                                {/* Rating */}
-                                {config.display_options.show_rating && item.rating && (
-                                    <div className="flex items-center gap-1">
-                                        {[1, 2, 3, 4, 5].map((star) => (
-                                            <Star
-                                                key={star}
-                                                className={`h-4 w-4 ${
-                                                    star <= item.rating!
-                                                        ? 'fill-amber-400 text-amber-400'
-                                                        : 'text-slate-300 dark:text-zinc-700'
-                                                }`}
-                                            />
-                                        ))}
-                                    </div>
-                                )}
-
                                 {/* Testimonial Text */}
-                                <p className="text-sm leading-relaxed whitespace-pre-wrap flex-1">
+                                <p className="flex-1 text-sm leading-relaxed whitespace-pre-wrap">
                                     "{item.testimonial}"
                                 </p>
                             </div>
 
                             {/* Author Profile Footer */}
-                            <div className="flex items-center gap-3 pt-4 mt-4 border-t border-border/50">
-                                {config.display_options.show_profile_photo && (
-                                    item.profile_photo_path ? (
+                            <div className="mt-4 flex items-center gap-3 border-t border-border/50 pt-4">
+                                {config.display_options.show_profile_photo &&
+                                    (item.profile_photo_path ? (
                                         <img
                                             src={`/storage/${item.profile_photo_path}`}
                                             alt={item.name}
-                                            className="h-10 w-10 rounded-full object-cover border"
+                                            className="h-10 w-10 rounded-full border object-cover"
                                         />
                                     ) : (
-                                        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary font-bold text-xs border">
+                                        <div className="flex h-10 w-10 items-center justify-center rounded-full border bg-primary/10 text-xs font-bold text-primary">
                                             {item.name.charAt(0).toUpperCase()}
                                         </div>
-                                    )
-                                )}
+                                    ))}
 
                                 <div className="min-w-0 flex-1">
                                     <div className="flex items-center gap-1.5">
-                                        <span className="font-semibold text-sm truncate">{item.name}</span>
+                                        <span className="truncate text-sm font-semibold">
+                                            {item.name}
+                                        </span>
                                         {item.social_url && (
                                             <a
                                                 href={item.social_url}
@@ -262,9 +295,14 @@ export default function EmbedWall({ space, config, testimonials }: Props) {
                                             </a>
                                         )}
                                     </div>
-                                    {config.display_options.show_company_name && item.company_name && (
-                                        <p className={`text-xs truncate ${mutedText}`}>{item.company_name}</p>
-                                    )}
+                                    {config.display_options.show_company_name &&
+                                        item.company_name && (
+                                            <p
+                                                className={`truncate text-xs ${mutedText}`}
+                                            >
+                                                {item.company_name}
+                                            </p>
+                                        )}
                                 </div>
                             </div>
                         </div>
@@ -273,9 +311,14 @@ export default function EmbedWall({ space, config, testimonials }: Props) {
             )}
 
             {/* Powered by Watermark */}
-            <div className="text-center pt-8 pb-4">
-                <p className={`text-[11px] font-medium opacity-70 flex items-center justify-center gap-1 ${mutedText}`}>
-                    Powered by <span className="font-semibold text-foreground">Testimonials SaaS</span>
+            <div className="pt-8 pb-4 text-center">
+                <p
+                    className={`flex items-center justify-center gap-1 text-[11px] font-medium opacity-70 ${mutedText}`}
+                >
+                    Powered by{' '}
+                    <span className="font-semibold text-foreground">
+                        Testimonials SaaS
+                    </span>
                 </p>
             </div>
         </div>

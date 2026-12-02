@@ -22,18 +22,18 @@ See Section 16. Do not add excluded features without an explicit product decisio
 
 ## 4. Recommended Technology Stack
 
-| Area | Choice |
-|---|---|
-| Backend | Laravel |
-| Frontend | Inertia.js + React |
-| UI | Tailwind CSS + shadcn/ui |
-| Database | MySQL |
-| Authentication | Laravel authentication |
-| Billing | Stripe + Laravel Cashier |
-| Charts | Recharts or equivalent |
-| Async jobs | Laravel Queues |
-| Testing | Pest |
-| Deployment | Laravel-compatible infrastructure |
+| Area           | Choice                            |
+| -------------- | --------------------------------- |
+| Backend        | Laravel                           |
+| Frontend       | Inertia.js + React                |
+| UI             | Tailwind CSS + shadcn/ui          |
+| Database       | MySQL                             |
+| Authentication | Laravel authentication            |
+| Billing        | Stripe + Laravel Cashier          |
+| Charts         | Recharts or equivalent            |
+| Async jobs     | Laravel Queues                    |
+| Testing        | Pest                              |
+| Deployment     | Laravel-compatible infrastructure |
 
 The implementation agent must verify the currently recommended official packages/installation path before bootstrapping.
 
@@ -85,13 +85,13 @@ Fields:
 
 ### 7.2 Respondent Fields
 
-| Field | Default | Required |
-|---|---|---|
-| Name | Enabled | Always |
-| Email | Enabled | Always |
-| Company name | Disabled | Configurable |
+| Field              | Default  | Required     |
+| ------------------ | -------- | ------------ |
+| Name               | Enabled  | Always       |
+| Email              | Enabled  | Always       |
+| Company name       | Disabled | Configurable |
 | Social profile URL | Disabled | Configurable |
-| Profile photo | Disabled | Configurable |
+| Profile photo      | Disabled | Configurable |
 
 Initial release:
 

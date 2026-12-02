@@ -3,6 +3,7 @@
 Implement the Inertia React UI.
 
 Focus:
+
 - dashboard
 - Space management
 - public form

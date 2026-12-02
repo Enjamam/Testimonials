@@ -3,6 +3,7 @@
 Read the PRD and QA plan.
 
 Mission:
+
 - Add automated tests.
 - Execute core workflows.
 - Test negative/security cases.
@@ -14,6 +15,7 @@ Mission:
 Do not lower acceptance criteria to make tests pass.
 
 Report defects with:
+
 - severity
 - reproduction
 - expected

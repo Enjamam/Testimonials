@@ -2,7 +2,14 @@ import { useSyncExternalStore } from 'react';
 
 export type ResolvedAppearance = 'light' | 'dark';
 export type Appearance = ResolvedAppearance | 'system';
-export type AccentColor = 'indigo' | 'emerald' | 'violet' | 'rose' | 'amber' | 'cyan' | 'neutral';
+export type AccentColor =
+    | 'indigo'
+    | 'emerald'
+    | 'violet'
+    | 'rose'
+    | 'amber'
+    | 'cyan'
+    | 'neutral';
 export type RadiusPreset = 'sm' | 'md' | 'lg' | 'full';
 
 export type UseAppearanceReturn = {
@@ -65,7 +72,11 @@ const isDarkMode = (appearance: Appearance): boolean => {
     return appearance === 'dark' || (appearance === 'system' && prefersDark());
 };
 
-const applyTheme = (appearance: Appearance, accent?: AccentColor, radius?: RadiusPreset): void => {
+const applyTheme = (
+    appearance: Appearance,
+    accent?: AccentColor,
+    radius?: RadiusPreset,
+): void => {
     if (typeof document === 'undefined') {
         return;
     }
@@ -98,7 +109,8 @@ const mediaQuery = (): MediaQueryList | null => {
     return window.matchMedia('(prefers-color-scheme: dark)');
 };
 
-const handleSystemThemeChange = (): void => applyTheme(currentAppearance, currentAccent, currentRadius);
+const handleSystemThemeChange = (): void =>
+    applyTheme(currentAppearance, currentAccent, currentRadius);
 
 export function initializeTheme(): void {
     if (typeof window === 'undefined') {

@@ -13,7 +13,6 @@ import {
     Sun,
     ThumbsUp,
 } from 'lucide-react';
-import { useState } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
@@ -23,13 +22,7 @@ import {
     CardHeader,
     CardTitle,
 } from '@/components/ui/card';
-import { Label } from '@/components/ui/label';
-import { Separator } from '@/components/ui/separator';
-import type {
-    AccentColor,
-    Appearance as AppearanceMode,
-    RadiusPreset,
-} from '@/hooks/use-appearance';
+import type { AccentColor, RadiusPreset } from '@/hooks/use-appearance';
 import { useAppearance } from '@/hooks/use-appearance';
 import { cn } from '@/lib/utils';
 import { edit as editAppearance } from '@/routes/appearance';
@@ -118,11 +111,21 @@ const ACCENT_OPTIONS: AccentOption[] = [
     },
 ];
 
-const RADIUS_OPTIONS: { id: RadiusPreset; label: string; px: string; desc: string }[] = [
+const RADIUS_OPTIONS: {
+    id: RadiusPreset;
+    label: string;
+    px: string;
+    desc: string;
+}[] = [
     { id: 'sm', label: 'Compact', px: '6px', desc: 'Sharp, technical edges' },
     { id: 'md', label: 'Balanced', px: '10px', desc: 'Default modern rounded' },
     { id: 'lg', label: 'Smooth', px: '14px', desc: 'Soft friendly curvature' },
-    { id: 'full', label: 'Pill / Soft', px: '20px', desc: 'Curved organic style' },
+    {
+        id: 'full',
+        label: 'Pill / Soft',
+        px: '20px',
+        desc: 'Curved organic style',
+    },
 ];
 
 export default function Appearance() {
@@ -136,9 +139,8 @@ export default function Appearance() {
         updateRadius,
     } = useAppearance();
 
-    const [copiedFeedback, setCopiedFeedback] = useState(false);
-
-    const activeAccent = ACCENT_OPTIONS.find((a) => a.id === accent) || ACCENT_OPTIONS[0];
+    const activeAccent =
+        ACCENT_OPTIONS.find((a) => a.id === accent) || ACCENT_OPTIONS[0];
 
     const handleResetDefaults = () => {
         updateAppearance('system');
@@ -152,23 +154,24 @@ export default function Appearance() {
 
             <div className="space-y-8">
                 {/* Header & Subtitle */}
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-border/60">
+                <div className="flex flex-col gap-4 border-b border-border/60 pb-2 sm:flex-row sm:items-center sm:justify-between">
                     <div>
                         <div className="flex items-center gap-2">
-                            <h2 className="text-xl font-bold tracking-tight text-foreground flex items-center gap-2">
-                                <Palette className="w-5 h-5 text-primary" />
+                            <h2 className="flex items-center gap-2 text-xl font-bold tracking-tight text-foreground">
+                                <Palette className="h-5 w-5 text-primary" />
                                 Appearance & UI Theme
                             </h2>
                             <Badge
                                 variant="outline"
-                                className="capitalize font-semibold border-primary/40 text-primary bg-primary/5"
+                                className="border-primary/40 bg-primary/5 font-semibold text-primary capitalize"
                             >
-                                <Sparkles className="w-3 h-3 mr-1 fill-current" />
+                                <Sparkles className="mr-1 h-3 w-3 fill-current" />
                                 {activeAccent.name}
                             </Badge>
                         </div>
-                        <p className="text-sm text-muted-foreground mt-1">
-                            Customize color palettes, interface radiance, and component curvature with live real-time previews.
+                        <p className="mt-1 text-sm text-muted-foreground">
+                            Customize color palettes, interface radiance, and
+                            component curvature with live real-time previews.
                         </p>
                     </div>
 
@@ -176,9 +179,9 @@ export default function Appearance() {
                         variant="outline"
                         size="sm"
                         onClick={handleResetDefaults}
-                        className="self-start sm:self-auto text-xs gap-1.5"
+                        className="gap-1.5 self-start text-xs sm:self-auto"
                     >
-                        <RefreshCw className="w-3.5 h-3.5" />
+                        <RefreshCw className="h-3.5 w-3.5" />
                         Reset Defaults
                     </Button>
                 </div>
@@ -186,48 +189,49 @@ export default function Appearance() {
                 {/* 1. Theme Mode Selection (Light / Dark / System) with rich preview mockups */}
                 <Card className="border-border/70 shadow-xs">
                     <CardHeader className="pb-3">
-                        <CardTitle className="text-base font-semibold flex items-center gap-2">
-                            <Sun className="w-4 h-4 text-amber-500 dark:hidden" />
-                            <Moon className="w-4 h-4 text-indigo-400 hidden dark:inline-block" />
+                        <CardTitle className="flex items-center gap-2 text-base font-semibold">
+                            <Sun className="h-4 w-4 text-amber-500 dark:hidden" />
+                            <Moon className="hidden h-4 w-4 text-indigo-400 dark:inline-block" />
                             Interface Theme
                         </CardTitle>
                         <CardDescription className="text-xs">
-                            Select how the application is rendered across day and night environments.
+                            Select how the application is rendered across day
+                            and night environments.
                         </CardDescription>
                     </CardHeader>
                     <CardContent className="pt-0">
-                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
                             {/* Light Mode Card */}
                             <button
                                 type="button"
                                 onClick={() => updateAppearance('light')}
                                 className={cn(
-                                    'group relative flex flex-col items-start p-3.5 rounded-xl border text-left transition-all',
+                                    'group relative flex flex-col items-start rounded-xl border p-3.5 text-left transition-all',
                                     appearance === 'light'
-                                        ? 'border-primary ring-2 ring-primary/20 bg-primary/5 shadow-xs'
+                                        ? 'border-primary bg-primary/5 shadow-xs ring-2 ring-primary/20'
                                         : 'border-border/80 hover:border-border hover:bg-muted/40',
                                 )}
                             >
-                                <div className="w-full h-20 rounded-lg bg-white border border-zinc-200 p-2.5 flex flex-col justify-between shadow-xs mb-3 overflow-hidden">
+                                <div className="mb-3 flex h-20 w-full flex-col justify-between overflow-hidden rounded-lg border border-zinc-200 bg-white p-2.5 shadow-xs">
                                     <div className="flex items-center justify-between">
-                                        <div className="w-12 h-2 rounded-full bg-zinc-300" />
-                                        <div className="w-3 h-3 rounded-full bg-indigo-500" />
+                                        <div className="h-2 w-12 rounded-full bg-zinc-300" />
+                                        <div className="h-3 w-3 rounded-full bg-indigo-500" />
                                     </div>
                                     <div className="space-y-1.5">
-                                        <div className="w-full h-2 rounded bg-zinc-100" />
-                                        <div className="w-3/4 h-2 rounded bg-zinc-200" />
+                                        <div className="h-2 w-full rounded bg-zinc-100" />
+                                        <div className="h-2 w-3/4 rounded bg-zinc-200" />
                                     </div>
                                 </div>
-                                <div className="flex items-center justify-between w-full">
-                                    <div className="font-semibold text-sm flex items-center gap-1.5 text-foreground">
-                                        <Sun className="w-4 h-4 text-amber-500" />
+                                <div className="flex w-full items-center justify-between">
+                                    <div className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
+                                        <Sun className="h-4 w-4 text-amber-500" />
                                         Light
                                     </div>
                                     {appearance === 'light' && (
-                                        <CheckCircle2 className="w-4 h-4 text-primary fill-primary/10" />
+                                        <CheckCircle2 className="h-4 w-4 fill-primary/10 text-primary" />
                                     )}
                                 </div>
-                                <span className="text-[11px] text-muted-foreground mt-1">
+                                <span className="mt-1 text-[11px] text-muted-foreground">
                                     Crisp, high-contrast daylight mode
                                 </span>
                             </button>
@@ -237,32 +241,32 @@ export default function Appearance() {
                                 type="button"
                                 onClick={() => updateAppearance('dark')}
                                 className={cn(
-                                    'group relative flex flex-col items-start p-3.5 rounded-xl border text-left transition-all',
+                                    'group relative flex flex-col items-start rounded-xl border p-3.5 text-left transition-all',
                                     appearance === 'dark'
-                                        ? 'border-primary ring-2 ring-primary/20 bg-primary/5 shadow-xs'
+                                        ? 'border-primary bg-primary/5 shadow-xs ring-2 ring-primary/20'
                                         : 'border-border/80 hover:border-border hover:bg-muted/40',
                                 )}
                             >
-                                <div className="w-full h-20 rounded-lg bg-zinc-950 border border-zinc-800 p-2.5 flex flex-col justify-between shadow-xs mb-3 overflow-hidden">
+                                <div className="mb-3 flex h-20 w-full flex-col justify-between overflow-hidden rounded-lg border border-zinc-800 bg-zinc-950 p-2.5 shadow-xs">
                                     <div className="flex items-center justify-between">
-                                        <div className="w-12 h-2 rounded-full bg-zinc-800" />
-                                        <div className="w-3 h-3 rounded-full bg-indigo-500" />
+                                        <div className="h-2 w-12 rounded-full bg-zinc-800" />
+                                        <div className="h-3 w-3 rounded-full bg-indigo-500" />
                                     </div>
                                     <div className="space-y-1.5">
-                                        <div className="w-full h-2 rounded bg-zinc-900" />
-                                        <div className="w-3/4 h-2 rounded bg-zinc-800" />
+                                        <div className="h-2 w-full rounded bg-zinc-900" />
+                                        <div className="h-2 w-3/4 rounded bg-zinc-800" />
                                     </div>
                                 </div>
-                                <div className="flex items-center justify-between w-full">
-                                    <div className="font-semibold text-sm flex items-center gap-1.5 text-foreground">
-                                        <Moon className="w-4 h-4 text-indigo-400" />
+                                <div className="flex w-full items-center justify-between">
+                                    <div className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
+                                        <Moon className="h-4 w-4 text-indigo-400" />
                                         Dark
                                     </div>
                                     {appearance === 'dark' && (
-                                        <CheckCircle2 className="w-4 h-4 text-primary fill-primary/10" />
+                                        <CheckCircle2 className="h-4 w-4 fill-primary/10 text-primary" />
                                     )}
                                 </div>
-                                <span className="text-[11px] text-muted-foreground mt-1">
+                                <span className="mt-1 text-[11px] text-muted-foreground">
                                     Sleek obsidian theme, easy on the eyes
                                 </span>
                             </button>
@@ -272,33 +276,34 @@ export default function Appearance() {
                                 type="button"
                                 onClick={() => updateAppearance('system')}
                                 className={cn(
-                                    'group relative flex flex-col items-start p-3.5 rounded-xl border text-left transition-all',
+                                    'group relative flex flex-col items-start rounded-xl border p-3.5 text-left transition-all',
                                     appearance === 'system'
-                                        ? 'border-primary ring-2 ring-primary/20 bg-primary/5 shadow-xs'
+                                        ? 'border-primary bg-primary/5 shadow-xs ring-2 ring-primary/20'
                                         : 'border-border/80 hover:border-border hover:bg-muted/40',
                                 )}
                             >
-                                <div className="w-full h-20 rounded-lg border border-zinc-300 dark:border-zinc-800 p-2.5 flex flex-col justify-between shadow-xs mb-3 overflow-hidden relative bg-gradient-to-tr from-zinc-950 via-zinc-800 to-zinc-100">
+                                <div className="relative mb-3 flex h-20 w-full flex-col justify-between overflow-hidden rounded-lg border border-zinc-300 bg-gradient-to-tr from-zinc-950 via-zinc-800 to-zinc-100 p-2.5 shadow-xs dark:border-zinc-800">
                                     <div className="flex items-center justify-between">
-                                        <div className="w-12 h-2 rounded-full bg-white/40" />
-                                        <div className="w-3 h-3 rounded-full bg-indigo-500" />
+                                        <div className="h-2 w-12 rounded-full bg-white/40" />
+                                        <div className="h-3 w-3 rounded-full bg-indigo-500" />
                                     </div>
                                     <div className="space-y-1.5">
-                                        <div className="w-full h-2 rounded bg-white/30" />
-                                        <div className="w-3/4 h-2 rounded bg-white/20" />
+                                        <div className="h-2 w-full rounded bg-white/30" />
+                                        <div className="h-2 w-3/4 rounded bg-white/20" />
                                     </div>
                                 </div>
-                                <div className="flex items-center justify-between w-full">
-                                    <div className="font-semibold text-sm flex items-center gap-1.5 text-foreground">
-                                        <Laptop className="w-4 h-4 text-zinc-500" />
+                                <div className="flex w-full items-center justify-between">
+                                    <div className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
+                                        <Laptop className="h-4 w-4 text-zinc-500" />
                                         System
                                     </div>
                                     {appearance === 'system' && (
-                                        <CheckCircle2 className="w-4 h-4 text-primary fill-primary/10" />
+                                        <CheckCircle2 className="h-4 w-4 fill-primary/10 text-primary" />
                                     )}
                                 </div>
-                                <span className="text-[11px] text-muted-foreground mt-1">
-                                    Automatically matches OS appearance ({resolvedAppearance})
+                                <span className="mt-1 text-[11px] text-muted-foreground">
+                                    Automatically matches OS appearance (
+                                    {resolvedAppearance})
                                 </span>
                             </button>
                         </div>
@@ -308,16 +313,17 @@ export default function Appearance() {
                 {/* 2. Radiant Accent Palette Selector */}
                 <Card className="border-border/70 shadow-xs">
                     <CardHeader className="pb-3">
-                        <CardTitle className="text-base font-semibold flex items-center gap-2">
-                            <Sparkles className="w-4 h-4 text-primary" />
+                        <CardTitle className="flex items-center gap-2 text-base font-semibold">
+                            <Sparkles className="h-4 w-4 text-primary" />
                             Brand Accent Palette
                         </CardTitle>
                         <CardDescription className="text-xs">
-                            Choose an accent color to style primary buttons, active states, focus rings, and widget highlights.
+                            Choose an accent color to style primary buttons,
+                            active states, focus rings, and widget highlights.
                         </CardDescription>
                     </CardHeader>
                     <CardContent className="pt-0">
-                        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+                        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
                             {ACCENT_OPTIONS.map((opt) => {
                                 const isSelected = accent === opt.id;
                                 return (
@@ -326,29 +332,29 @@ export default function Appearance() {
                                         type="button"
                                         onClick={() => updateAccent(opt.id)}
                                         className={cn(
-                                            'group relative flex flex-col items-center p-3 rounded-xl border text-center transition-all',
+                                            'group relative flex flex-col items-center rounded-xl border p-3 text-center transition-all',
                                             isSelected
-                                                ? 'border-primary ring-2 ring-primary/25 bg-muted/60 shadow-sm scale-102'
-                                                : 'border-border/80 hover:border-border hover:bg-muted/40 hover:scale-101',
+                                                ? 'scale-102 border-primary bg-muted/60 shadow-sm ring-2 ring-primary/25'
+                                                : 'border-border/80 hover:scale-101 hover:border-border hover:bg-muted/40',
                                         )}
                                     >
                                         {/* Color Swatch Circle */}
                                         <div
                                             className={cn(
-                                                'w-9 h-9 rounded-full flex items-center justify-center transition-transform shadow-sm mb-2',
+                                                'mb-2 flex h-9 w-9 items-center justify-center rounded-full shadow-sm transition-transform',
                                                 opt.bgClass,
                                             )}
                                             style={{ backgroundColor: opt.hex }}
                                         >
                                             {isSelected && (
-                                                <Check className="w-5 h-5 text-white drop-shadow-sm animate-in zoom-in-75 duration-150" />
+                                                <Check className="h-5 w-5 animate-in text-white drop-shadow-sm duration-150 zoom-in-75" />
                                             )}
                                         </div>
 
-                                        <span className="text-xs font-semibold text-foreground tracking-tight">
+                                        <span className="text-xs font-semibold tracking-tight text-foreground">
                                             {opt.name.split(' ')[1] || opt.name}
                                         </span>
-                                        <span className="text-[10px] text-muted-foreground line-clamp-1 mt-0.5">
+                                        <span className="mt-0.5 line-clamp-1 text-[10px] text-muted-foreground">
                                             {opt.id}
                                         </span>
                                     </button>
@@ -361,16 +367,17 @@ export default function Appearance() {
                 {/* 3. Corner Radius / Component Curvature Preset */}
                 <Card className="border-border/70 shadow-xs">
                     <CardHeader className="pb-3">
-                        <CardTitle className="text-base font-semibold flex items-center gap-2">
-                            <Sliders className="w-4 h-4 text-primary" />
+                        <CardTitle className="flex items-center gap-2 text-base font-semibold">
+                            <Sliders className="h-4 w-4 text-primary" />
                             Interface Corner Curvature
                         </CardTitle>
                         <CardDescription className="text-xs">
-                            Control border curvature across cards, buttons, dialogs, and inputs.
+                            Control border curvature across cards, buttons,
+                            dialogs, and inputs.
                         </CardDescription>
                     </CardHeader>
                     <CardContent className="pt-0">
-                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                             {RADIUS_OPTIONS.map((item) => {
                                 const isSelected = radius === item.id;
                                 return (
@@ -379,21 +386,24 @@ export default function Appearance() {
                                         type="button"
                                         onClick={() => updateRadius(item.id)}
                                         className={cn(
-                                            'flex flex-col items-start p-3 rounded-xl border text-left transition-all',
+                                            'flex flex-col items-start rounded-xl border p-3 text-left transition-all',
                                             isSelected
-                                                ? 'border-primary ring-2 ring-primary/20 bg-primary/5 shadow-xs'
+                                                ? 'border-primary bg-primary/5 shadow-xs ring-2 ring-primary/20'
                                                 : 'border-border/80 hover:border-border hover:bg-muted/40',
                                         )}
                                     >
-                                        <div className="flex items-center justify-between w-full">
-                                            <span className="font-semibold text-xs text-foreground">
+                                        <div className="flex w-full items-center justify-between">
+                                            <span className="text-xs font-semibold text-foreground">
                                                 {item.label}
                                             </span>
-                                            <Badge variant="secondary" className="text-[10px] px-1.5 py-0">
+                                            <Badge
+                                                variant="secondary"
+                                                className="px-1.5 py-0 text-[10px]"
+                                            >
                                                 {item.px}
                                             </Badge>
                                         </div>
-                                        <span className="text-[11px] text-muted-foreground mt-1">
+                                        <span className="mt-1 text-[11px] text-muted-foreground">
                                             {item.desc}
                                         </span>
                                     </button>
@@ -404,21 +414,23 @@ export default function Appearance() {
                 </Card>
 
                 {/* 4. Live Interactive Component Playground Card */}
-                <Card className="border-primary/30 shadow-md bg-gradient-to-br from-card via-card to-primary/5 overflow-hidden">
-                    <CardHeader className="pb-3 border-b border-border/50">
-                        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <Card className="overflow-hidden border-primary/30 bg-gradient-to-br from-card via-card to-primary/5 shadow-md">
+                    <CardHeader className="border-b border-border/50 pb-3">
+                        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                             <div>
-                                <CardTitle className="text-base font-semibold flex items-center gap-2">
-                                    <Eye className="w-4 h-4 text-primary" />
+                                <CardTitle className="flex items-center gap-2 text-base font-semibold">
+                                    <Eye className="h-4 w-4 text-primary" />
                                     Live Theme Preview
                                 </CardTitle>
                                 <CardDescription className="text-xs">
-                                    Real-time showcase of how buttons, badges, star ratings, and testimonial cards render with your active settings.
+                                    Real-time showcase of how buttons, badges,
+                                    star ratings, and testimonial cards render
+                                    with your active settings.
                                 </CardDescription>
                             </div>
 
                             <div className="flex items-center gap-2">
-                                <Badge className="bg-primary text-primary-foreground font-medium text-xs">
+                                <Badge className="bg-primary text-xs font-medium text-primary-foreground">
                                     Theme: {activeAccent.name}
                                 </Badge>
                                 <Badge variant="outline" className="text-xs">
@@ -428,11 +440,11 @@ export default function Appearance() {
                         </div>
                     </CardHeader>
 
-                    <CardContent className="pt-6 space-y-6">
+                    <CardContent className="space-y-6 pt-6">
                         {/* Sample UI Controls Row */}
                         <div className="flex flex-wrap items-center gap-3">
                             <Button className="font-medium shadow-xs">
-                                <Sparkles className="w-3.5 h-3.5 mr-1.5" />
+                                <Sparkles className="mr-1.5 h-3.5 w-3.5" />
                                 Primary Action
                             </Button>
 
@@ -444,8 +456,8 @@ export default function Appearance() {
                                 Ghost / Neutral
                             </Button>
 
-                            <Badge className="bg-primary/10 text-primary border border-primary/30 hover:bg-primary/20">
-                                <CheckCircle2 className="w-3 h-3 mr-1" />
+                            <Badge className="border border-primary/30 bg-primary/10 text-primary hover:bg-primary/20">
+                                <CheckCircle2 className="mr-1 h-3 w-3" />
                                 Verified Badge
                             </Badge>
 
@@ -455,39 +467,44 @@ export default function Appearance() {
                         </div>
 
                         {/* Sample Testimonial Card Preview */}
-                        <div className="p-4 sm:p-5 rounded-xl border border-border/70 bg-card/80 backdrop-blur-xs shadow-xs space-y-3">
+                        <div className="space-y-3 rounded-xl border border-border/70 bg-card/80 p-4 shadow-xs backdrop-blur-xs sm:p-5">
                             <div className="flex items-center justify-between">
                                 <div className="flex items-center gap-1">
                                     {[1, 2, 3, 4, 5].map((star) => (
                                         <Star
                                             key={star}
-                                            className="w-4 h-4 fill-amber-400 text-amber-400"
+                                            className="h-4 w-4 fill-amber-400 text-amber-400"
                                         />
                                     ))}
-                                    <span className="text-xs font-semibold ml-1.5 text-foreground">
+                                    <span className="ml-1.5 text-xs font-semibold text-foreground">
                                         5.0
                                     </span>
                                 </div>
                                 <Badge
                                     variant="secondary"
-                                    className="text-[10px] font-semibold text-primary bg-primary/10"
+                                    className="bg-primary/10 text-[10px] font-semibold text-primary"
                                 >
                                     Featured on Wall of Love
                                 </Badge>
                             </div>
 
-                            <p className="text-sm italic text-foreground/90 leading-relaxed">
-                                "The testimonial collection flow revolutionized how we capture authentic feedback. Our social proof conversions increased by 42% within the first two weeks!"
+                            <p className="text-sm leading-relaxed text-foreground/90 italic">
+                                "The testimonial collection flow revolutionized
+                                how we capture authentic feedback. Our social
+                                proof conversions increased by 42% within the
+                                first two weeks!"
                             </p>
 
-                            <div className="flex items-center justify-between pt-2 border-t border-border/60">
+                            <div className="flex items-center justify-between border-t border-border/60 pt-2">
                                 <div className="flex items-center gap-2.5">
                                     <div
                                         className={cn(
-                                            'w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs text-white shadow-xs',
+                                            'flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold text-white shadow-xs',
                                             activeAccent.bgClass,
                                         )}
-                                        style={{ backgroundColor: activeAccent.hex }}
+                                        style={{
+                                            backgroundColor: activeAccent.hex,
+                                        }}
                                     >
                                         SL
                                     </div>
@@ -501,8 +518,8 @@ export default function Appearance() {
                                     </div>
                                 </div>
 
-                                <div className="flex items-center gap-1 text-[11px] text-muted-foreground font-medium">
-                                    <ThumbsUp className="w-3 h-3 text-primary" />
+                                <div className="flex items-center gap-1 text-[11px] font-medium text-muted-foreground">
+                                    <ThumbsUp className="h-3 w-3 text-primary" />
                                     Verified Contributor
                                 </div>
                             </div>

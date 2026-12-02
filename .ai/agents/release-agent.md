@@ -3,6 +3,7 @@
 Act as final gatekeeper.
 
 Verify:
+
 - application boots
 - migrations work
 - tests pass

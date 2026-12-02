@@ -7,6 +7,10 @@ use App\Services\PlanLimitService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Inertia\Testing\AssertableInertia as Assert;
+use Stripe\Collection as StripeCollection;
+use Stripe\Service\SubscriptionService;
+use Stripe\StripeClient;
+use Stripe\Subscription as StripeSubscription;
 
 uses(RefreshDatabase::class);
 
@@ -128,6 +132,81 @@ test('user can resume subscription while on grace period', function () {
         ->post(route('billing.resume'))
         ->assertRedirect(route('billing.index'))
         ->assertSessionHas('status');
+});
+
+test('manual stripe sync uses the subscription item period end', function () {
+    $this->travelTo(Carbon::parse('2026-12-01 12:00:00 UTC'));
+
+    $user = User::factory()->create(['stripe_id' => 'cus_sync_test_123']);
+    $periodEndTimestamp = Carbon::parse('2027-01-01 00:00:00 UTC')->getTimestamp();
+
+    $stripeSubscription = StripeSubscription::constructFrom([
+        'id' => 'sub_sync_test_123',
+        'customer' => 'cus_sync_test_123',
+        'status' => 'active',
+        'trial_end' => null,
+        'cancel_at_period_end' => true,
+        'ended_at' => null,
+        'metadata' => ['type' => 'default'],
+        'items' => [
+            'data' => [
+                [
+                    'id' => 'si_sync_test_123',
+                    'current_period_end' => $periodEndTimestamp,
+                    'price' => [
+                        'id' => 'price_pro_monthly',
+                        'product' => 'prod_pro_123',
+                    ],
+                    'quantity' => 1,
+                ],
+            ],
+        ],
+    ]);
+
+    $stripeSubscriptions = StripeCollection::constructFrom([
+        'data' => [$stripeSubscription],
+        'has_more' => false,
+        'url' => '/v1/subscriptions',
+    ]);
+
+    $subscriptionService = Mockery::mock(SubscriptionService::class);
+    $subscriptionService->shouldReceive('all')
+        ->once()
+        ->andReturn($stripeSubscriptions);
+
+    $stripeClient = new class($subscriptionService) extends StripeClient
+    {
+        public function __construct(private SubscriptionService $subscriptionService)
+        {
+            parent::__construct(['api_key' => 'sk_test_sync_fake']);
+        }
+
+        public function getService($name): mixed
+        {
+            if ($name === 'subscriptions') {
+                return $this->subscriptionService;
+            }
+
+            throw new RuntimeException('Unexpected Stripe service request.');
+        }
+    };
+
+    $this->app->bind(StripeClient::class, fn (): StripeClient => $stripeClient);
+
+    $synced = app(BillingService::class)->syncFromStripe($user);
+    $this->assertDatabaseHas('subscriptions', [
+        'user_id' => $user->id,
+        'stripe_id' => 'sub_sync_test_123',
+        'ends_at' => '2027-01-01 00:00:00',
+    ]);
+
+    $this->assertDatabaseHas('subscription_items', [
+        'stripe_id' => 'si_sync_test_123',
+        'stripe_price' => 'price_pro_monthly',
+        'quantity' => 1,
+    ]);
+
+    expect($synced)->toBeTrue();
 });
 
 test('plan limits drop to free tier after subscription ends', function () {

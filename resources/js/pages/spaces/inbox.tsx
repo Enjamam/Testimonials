@@ -11,7 +11,6 @@ import {
     Heart,
     Inbox as InboxIcon,
     Lock,
-    MessageSquare,
     QrCode,
     Search,
     ShieldAlert,
@@ -101,11 +100,18 @@ interface Props {
     publicUrl: string;
 }
 
-export default function SpaceInbox({ space, testimonials, filters, counts, publicUrl }: Props) {
+export default function SpaceInbox({
+    space,
+    testimonials,
+    filters,
+    counts,
+    publicUrl,
+}: Props) {
     const [copied, setCopied] = useState(false);
     const [qrOpen, setQrOpen] = useState(false);
     const [searchQuery, setSearchQuery] = useState(filters.search ?? '');
-    const [editingTestimonial, setEditingTestimonial] = useState<TestimonialItem | null>(null);
+    const [editingTestimonial, setEditingTestimonial] =
+        useState<TestimonialItem | null>(null);
     const [editText, setEditText] = useState('');
     const [editRating, setEditRating] = useState<number | null>(null);
     const [isSubmittingEdit, setIsSubmittingEdit] = useState(false);
@@ -135,7 +141,7 @@ export default function SpaceInbox({ space, testimonials, filters, counts, publi
                 rating: filters.rating,
                 search: filters.search,
             },
-            { preserveState: true, replace: true }
+            { preserveState: true, replace: true },
         );
     };
 
@@ -147,7 +153,7 @@ export default function SpaceInbox({ space, testimonials, filters, counts, publi
                 rating: newRating || undefined,
                 search: filters.search,
             },
-            { preserveState: true, replace: true }
+            { preserveState: true, replace: true },
         );
     };
 
@@ -160,7 +166,7 @@ export default function SpaceInbox({ space, testimonials, filters, counts, publi
                 rating: filters.rating,
                 search: searchQuery || undefined,
             },
-            { preserveState: true, replace: true }
+            { preserveState: true, replace: true },
         );
     };
 
@@ -173,7 +179,7 @@ export default function SpaceInbox({ space, testimonials, filters, counts, publi
                 rating: filters.rating,
                 search: undefined,
             },
-            { preserveState: true, replace: true }
+            { preserveState: true, replace: true },
         );
     };
 
@@ -186,7 +192,7 @@ export default function SpaceInbox({ space, testimonials, filters, counts, publi
                 rating: undefined,
                 search: undefined,
             },
-            { preserveState: true, replace: true }
+            { preserveState: true, replace: true },
         );
     };
 
@@ -194,20 +200,22 @@ export default function SpaceInbox({ space, testimonials, filters, counts, publi
         router.patch(
             `/spaces/${space.id}/testimonials/${item.id}`,
             { is_favorite: !item.is_favorite },
-            { preserveScroll: true }
+            { preserveScroll: true },
         );
     };
 
     const toggleWallOfLove = (item: TestimonialItem) => {
         if (!item.consent_given && !item.is_wall_of_love) {
-            alert('Cannot publish to Wall of Love: the respondent did not grant consent for public display.');
+            alert(
+                'Cannot publish to Wall of Love: the respondent did not grant consent for public display.',
+            );
             return;
         }
 
         router.patch(
             `/spaces/${space.id}/testimonials/${item.id}`,
             { is_wall_of_love: !item.is_wall_of_love },
-            { preserveScroll: true }
+            { preserveScroll: true },
         );
     };
 
@@ -215,12 +223,16 @@ export default function SpaceInbox({ space, testimonials, filters, counts, publi
         router.patch(
             `/spaces/${space.id}/testimonials/${item.id}`,
             { is_hidden: !item.is_hidden },
-            { preserveScroll: true }
+            { preserveScroll: true },
         );
     };
 
     const handleDelete = (item: TestimonialItem) => {
-        if (confirm(`Are you sure you want to delete the testimonial from "${item.name}"?`)) {
+        if (
+            confirm(
+                `Are you sure you want to delete the testimonial from "${item.name}"?`,
+            )
+        ) {
             router.delete(`/spaces/${space.id}/testimonials/${item.id}`, {
                 preserveScroll: true,
             });
@@ -258,9 +270,11 @@ export default function SpaceInbox({ space, testimonials, filters, counts, publi
                 },
                 onError: (err) => {
                     setIsSubmittingEdit(false);
-                    setEditError(err.testimonial ?? 'Failed to update testimonial.');
+                    setEditError(
+                        err.testimonial ?? 'Failed to update testimonial.',
+                    );
                 },
-            }
+            },
         );
     };
 
@@ -279,13 +293,18 @@ export default function SpaceInbox({ space, testimonials, filters, counts, publi
                         </Button>
                         <div>
                             <div className="flex items-center gap-2">
-                                <h1 className="text-2xl font-bold tracking-tight">Testimonial Inbox</h1>
+                                <h1 className="text-2xl font-bold tracking-tight">
+                                    Testimonial Inbox
+                                </h1>
                                 <Badge variant="secondary" className="text-xs">
                                     {counts.all} Total
                                 </Badge>
                             </div>
-                            <p className="text-muted-foreground mt-0.5 text-sm">
-                                Review, moderate, and publish reviews for <span className="font-medium text-foreground">{space.name}</span>
+                            <p className="mt-0.5 text-sm text-muted-foreground">
+                                Review, moderate, and publish reviews for{' '}
+                                <span className="font-medium text-foreground">
+                                    {space.name}
+                                </span>
                             </p>
                         </div>
                     </div>
@@ -298,12 +317,20 @@ export default function SpaceInbox({ space, testimonials, filters, counts, publi
                             </a>
                         </Button>
 
-                        <Button variant="outline" size="sm" onClick={() => setQrOpen(true)}>
+                        <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => setQrOpen(true)}
+                        >
                             <QrCode className="mr-1.5 h-3.5 w-3.5" />
                             QR Code
                         </Button>
 
-                        <Button variant="outline" size="sm" onClick={handleCopy}>
+                        <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={handleCopy}
+                        >
                             {copied ? (
                                 <>
                                     <Check className="mr-1.5 h-3.5 w-3.5 text-emerald-500" />
@@ -318,7 +345,11 @@ export default function SpaceInbox({ space, testimonials, filters, counts, publi
                         </Button>
 
                         <Button size="sm" asChild>
-                            <a href={publicUrl} target="_blank" rel="noopener noreferrer">
+                            <a
+                                href={publicUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
                                 <ExternalLink className="mr-1.5 h-3.5 w-3.5" />
                                 Public Form
                             </a>
@@ -328,11 +359,15 @@ export default function SpaceInbox({ space, testimonials, filters, counts, publi
 
                 {/* Filters & Search Toolbar */}
                 <div className="flex flex-col gap-3 rounded-xl border bg-card p-3 shadow-xs">
-                    <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                    <div className="flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
                         {/* Status Filter Tabs */}
                         <div className="flex items-center gap-1 overflow-x-auto pb-1 lg:pb-0">
                             <Button
-                                variant={filters.filter === 'all' ? 'default' : 'ghost'}
+                                variant={
+                                    filters.filter === 'all'
+                                        ? 'default'
+                                        : 'ghost'
+                                }
                                 size="sm"
                                 onClick={() => handleFilterChange('all')}
                                 className="text-xs"
@@ -340,28 +375,46 @@ export default function SpaceInbox({ space, testimonials, filters, counts, publi
                                 All ({counts.all})
                             </Button>
                             <Button
-                                variant={filters.filter === 'wall_of_love' ? 'default' : 'ghost'}
+                                variant={
+                                    filters.filter === 'wall_of_love'
+                                        ? 'default'
+                                        : 'ghost'
+                                }
                                 size="sm"
-                                onClick={() => handleFilterChange('wall_of_love')}
-                                className="text-xs flex items-center gap-1.5"
+                                onClick={() =>
+                                    handleFilterChange('wall_of_love')
+                                }
+                                className="flex items-center gap-1.5 text-xs"
                             >
-                                <Heart className={`h-3.5 w-3.5 ${filters.filter === 'wall_of_love' ? 'fill-white' : 'text-rose-500'}`} />
+                                <Heart
+                                    className={`h-3.5 w-3.5 ${filters.filter === 'wall_of_love' ? 'fill-white' : 'text-rose-500'}`}
+                                />
                                 Wall of Love ({counts.wall_of_love})
                             </Button>
                             <Button
-                                variant={filters.filter === 'favorites' ? 'default' : 'ghost'}
+                                variant={
+                                    filters.filter === 'favorites'
+                                        ? 'default'
+                                        : 'ghost'
+                                }
                                 size="sm"
                                 onClick={() => handleFilterChange('favorites')}
-                                className="text-xs flex items-center gap-1.5"
+                                className="flex items-center gap-1.5 text-xs"
                             >
-                                <Star className={`h-3.5 w-3.5 ${filters.filter === 'favorites' ? 'fill-white' : 'text-amber-500'}`} />
+                                <Star
+                                    className={`h-3.5 w-3.5 ${filters.filter === 'favorites' ? 'fill-white' : 'text-amber-500'}`}
+                                />
                                 Favorites ({counts.favorites})
                             </Button>
                             <Button
-                                variant={filters.filter === 'hidden' ? 'default' : 'ghost'}
+                                variant={
+                                    filters.filter === 'hidden'
+                                        ? 'default'
+                                        : 'ghost'
+                                }
                                 size="sm"
                                 onClick={() => handleFilterChange('hidden')}
-                                className="text-xs flex items-center gap-1.5"
+                                className="flex items-center gap-1.5 text-xs"
                             >
                                 <EyeOff className="h-3.5 w-3.5" />
                                 Hidden ({counts.hidden})
@@ -369,12 +422,14 @@ export default function SpaceInbox({ space, testimonials, filters, counts, publi
                         </div>
 
                         {/* Search and Rating Filter */}
-                        <div className="flex flex-wrap sm:flex-nowrap items-center gap-2">
+                        <div className="flex flex-wrap items-center gap-2 sm:flex-nowrap">
                             {space.rating_enabled && (
                                 <select
                                     value={filters.rating ?? ''}
-                                    onChange={(e) => handleRatingFilterChange(e.target.value)}
-                                    className="h-9 rounded-md border border-input bg-background px-3 py-1 text-xs shadow-xs focus:outline-none focus:ring-1 focus:ring-ring"
+                                    onChange={(e) =>
+                                        handleRatingFilterChange(e.target.value)
+                                    }
+                                    className="h-9 rounded-md border border-input bg-background px-3 py-1 text-xs shadow-xs focus:ring-1 focus:ring-ring focus:outline-none"
                                 >
                                     <option value="">All Ratings</option>
                                     <option value="5">★★★★★ (5 Stars)</option>
@@ -385,20 +440,25 @@ export default function SpaceInbox({ space, testimonials, filters, counts, publi
                                 </select>
                             )}
 
-                            <form onSubmit={handleSearchSubmit} className="relative flex-1 sm:w-64">
-                                <Search className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-muted-foreground" />
+                            <form
+                                onSubmit={handleSearchSubmit}
+                                className="relative flex-1 sm:w-64"
+                            >
+                                <Search className="absolute top-2.5 left-2.5 h-3.5 w-3.5 text-muted-foreground" />
                                 <Input
                                     type="text"
                                     placeholder="Search author, company, text..."
                                     value={searchQuery}
-                                    onChange={(e) => setSearchQuery(e.target.value)}
-                                    className="h-9 pl-8 pr-8 text-xs"
+                                    onChange={(e) =>
+                                        setSearchQuery(e.target.value)
+                                    }
+                                    className="h-9 pr-8 pl-8 text-xs"
                                 />
                                 {searchQuery && (
                                     <button
                                         type="button"
                                         onClick={handleClearSearch}
-                                        className="absolute right-2.5 top-2.5 text-muted-foreground hover:text-foreground"
+                                        className="absolute top-2.5 right-2.5 text-muted-foreground hover:text-foreground"
                                         title="Clear search query"
                                     >
                                         <X className="h-3.5 w-3.5" />
@@ -410,21 +470,39 @@ export default function SpaceInbox({ space, testimonials, filters, counts, publi
 
                     {/* Active Filters Summary */}
                     {(filters.search || filters.rating) && (
-                        <div className="flex items-center justify-between bg-muted/40 rounded-lg px-3 py-1.5 text-xs border border-border/50">
-                            <div className="flex items-center gap-2 text-muted-foreground flex-wrap">
-                                <span className="font-medium text-foreground">Filtering by:</span>
+                        <div className="flex items-center justify-between rounded-lg border border-border/50 bg-muted/40 px-3 py-1.5 text-xs">
+                            <div className="flex flex-wrap items-center gap-2 text-muted-foreground">
+                                <span className="font-medium text-foreground">
+                                    Filtering by:
+                                </span>
                                 {filters.search && (
-                                    <Badge variant="secondary" className="text-[11px] font-normal flex items-center gap-1">
+                                    <Badge
+                                        variant="secondary"
+                                        className="flex items-center gap-1 text-[11px] font-normal"
+                                    >
                                         Query: "{filters.search}"
-                                        <button type="button" onClick={handleClearSearch} className="hover:text-foreground">
+                                        <button
+                                            type="button"
+                                            onClick={handleClearSearch}
+                                            className="hover:text-foreground"
+                                        >
                                             <X className="h-3 w-3" />
                                         </button>
                                     </Badge>
                                 )}
                                 {filters.rating && (
-                                    <Badge variant="secondary" className="text-[11px] font-normal flex items-center gap-1">
+                                    <Badge
+                                        variant="secondary"
+                                        className="flex items-center gap-1 text-[11px] font-normal"
+                                    >
                                         Rating: {filters.rating} ★
-                                        <button type="button" onClick={() => handleRatingFilterChange('')} className="hover:text-foreground">
+                                        <button
+                                            type="button"
+                                            onClick={() =>
+                                                handleRatingFilterChange('')
+                                            }
+                                            className="hover:text-foreground"
+                                        >
                                             <X className="h-3 w-3" />
                                         </button>
                                     </Badge>
@@ -433,7 +511,7 @@ export default function SpaceInbox({ space, testimonials, filters, counts, publi
                             <button
                                 type="button"
                                 onClick={handleClearAllFilters}
-                                className="text-primary hover:underline text-xs font-medium shrink-0 ml-2"
+                                className="ml-2 shrink-0 text-xs font-medium text-primary hover:underline"
                             >
                                 Clear all filters
                             </button>
@@ -444,18 +522,28 @@ export default function SpaceInbox({ space, testimonials, filters, counts, publi
                 {/* Testimonial Cards List */}
                 {testimonials.data.length === 0 ? (
                     <Card className="border-dashed p-12 text-center">
-                        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 text-primary mb-4">
+                        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 text-primary">
                             <InboxIcon className="h-7 w-7" />
                         </div>
-                        <h3 className="text-lg font-semibold tracking-tight">No testimonials found</h3>
-                        <p className="text-muted-foreground mt-1 text-sm max-w-sm mx-auto">
-                            {filters.search || filters.filter !== 'all' || filters.rating
+                        <h3 className="text-lg font-semibold tracking-tight">
+                            No testimonials found
+                        </h3>
+                        <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">
+                            {filters.search ||
+                            filters.filter !== 'all' ||
+                            filters.rating
                                 ? 'No submissions match your active filter criteria. Try resetting filters.'
                                 : 'Share your public space collection link with customers to begin collecting reviews!'}
                         </p>
                         <div className="mt-6 flex justify-center gap-3">
-                            {filters.search || filters.filter !== 'all' || filters.rating ? (
-                                <Button variant="outline" size="sm" onClick={() => handleFilterChange('all')}>
+                            {filters.search ||
+                            filters.filter !== 'all' ||
+                            filters.rating ? (
+                                <Button
+                                    variant="outline"
+                                    size="sm"
+                                    onClick={() => handleFilterChange('all')}
+                                >
                                     Reset Filters
                                 </Button>
                             ) : (
@@ -469,38 +557,46 @@ export default function SpaceInbox({ space, testimonials, filters, counts, publi
                 ) : (
                     <div className="space-y-4">
                         {testimonials.data.map((item) => (
-                            <Card key={item.id} className={`transition-all ${item.is_hidden ? 'opacity-60 bg-muted/30' : ''}`}>
+                            <Card
+                                key={item.id}
+                                className={`transition-all ${item.is_hidden ? 'bg-muted/30 opacity-60' : ''}`}
+                            >
                                 <CardContent className="p-5 sm:p-6">
                                     <div className="flex flex-col gap-4">
                                         {/* Card Top Row: Author details & Status Badges */}
-                                        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                                        <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
                                             <div className="flex items-start gap-3.5">
                                                 {/* Profile Photo or Initials */}
                                                 {item.profile_photo_path ? (
                                                     <img
                                                         src={`/storage/${item.profile_photo_path}`}
                                                         alt={item.name}
-                                                        className="h-11 w-11 rounded-full object-cover border shadow-2xs"
+                                                        className="h-11 w-11 rounded-full border object-cover shadow-2xs"
                                                     />
                                                 ) : (
-                                                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-primary/10 text-primary font-semibold text-sm border">
-                                                        {item.name.charAt(0).toUpperCase()}
+                                                    <div className="flex h-11 w-11 items-center justify-center rounded-full border bg-primary/10 text-sm font-semibold text-primary">
+                                                        {item.name
+                                                            .charAt(0)
+                                                            .toUpperCase()}
                                                     </div>
                                                 )}
 
                                                 <div>
                                                     <div className="flex items-center gap-2">
-                                                        <span className="font-semibold text-base text-foreground">
+                                                        <span className="text-base font-semibold text-foreground">
                                                             {item.name}
                                                         </span>
                                                         {item.company_name && (
-                                                            <span className="text-muted-foreground text-xs">
-                                                                · {item.company_name}
+                                                            <span className="text-xs text-muted-foreground">
+                                                                ·{' '}
+                                                                {
+                                                                    item.company_name
+                                                                }
                                                             </span>
                                                         )}
                                                     </div>
 
-                                                    <div className="flex flex-wrap items-center gap-2 mt-0.5 text-xs text-muted-foreground">
+                                                    <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                                                         <span className="flex items-center gap-1">
                                                             <Lock className="h-3 w-3" />
                                                             {item.email}
@@ -510,23 +606,32 @@ export default function SpaceInbox({ space, testimonials, filters, counts, publi
                                                             <>
                                                                 <span>·</span>
                                                                 <a
-                                                                    href={item.social_url}
+                                                                    href={
+                                                                        item.social_url
+                                                                    }
                                                                     target="_blank"
                                                                     rel="noopener noreferrer"
-                                                                    className="text-primary hover:underline flex items-center gap-0.5 truncate max-w-[160px]"
+                                                                    className="flex max-w-[160px] items-center gap-0.5 truncate text-primary hover:underline"
                                                                 >
-                                                                    Profile <ExternalLink className="h-2.5 w-2.5" />
+                                                                    Profile{' '}
+                                                                    <ExternalLink className="h-2.5 w-2.5" />
                                                                 </a>
                                                             </>
                                                         )}
 
                                                         <span>·</span>
                                                         <span>
-                                                            {new Date(item.submitted_at ?? item.created_at).toLocaleDateString(undefined, {
-                                                                year: 'numeric',
-                                                                month: 'short',
-                                                                day: 'numeric',
-                                                            })}
+                                                            {new Date(
+                                                                item.submitted_at ??
+                                                                    item.created_at,
+                                                            ).toLocaleDateString(
+                                                                undefined,
+                                                                {
+                                                                    year: 'numeric',
+                                                                    month: 'short',
+                                                                    day: 'numeric',
+                                                                },
+                                                            )}
                                                         </span>
                                                     </div>
                                                 </div>
@@ -535,37 +640,52 @@ export default function SpaceInbox({ space, testimonials, filters, counts, publi
                                             {/* Status Badges */}
                                             <div className="flex flex-wrap items-center gap-1.5 self-start">
                                                 {item.is_favorite && (
-                                                    <Badge variant="outline" className="border-amber-400 bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300 text-xs gap-1">
+                                                    <Badge
+                                                        variant="outline"
+                                                        className="gap-1 border-amber-400 bg-amber-50 text-xs text-amber-700 dark:bg-amber-950/40 dark:text-amber-300"
+                                                    >
                                                         <Star className="h-3 w-3 fill-amber-500 text-amber-500" />
                                                         Favorite
                                                     </Badge>
                                                 )}
 
                                                 {item.is_wall_of_love ? (
-                                                    <Badge className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs gap-1">
+                                                    <Badge className="gap-1 bg-emerald-600 text-xs text-white hover:bg-emerald-700">
                                                         <Heart className="h-3 w-3 fill-white" />
                                                         Wall of Love
                                                     </Badge>
                                                 ) : (
-                                                    <Badge variant="outline" className="text-muted-foreground text-xs">
+                                                    <Badge
+                                                        variant="outline"
+                                                        className="text-xs text-muted-foreground"
+                                                    >
                                                         Unpublished
                                                     </Badge>
                                                 )}
 
                                                 {item.consent_given ? (
-                                                    <Badge variant="outline" className="border-blue-300 bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300 text-xs gap-1">
+                                                    <Badge
+                                                        variant="outline"
+                                                        className="gap-1 border-blue-300 bg-blue-50 text-xs text-blue-700 dark:bg-blue-950/40 dark:text-blue-300"
+                                                    >
                                                         <ShieldCheck className="h-3 w-3 text-blue-500" />
                                                         Consent
                                                     </Badge>
                                                 ) : (
-                                                    <Badge variant="outline" className="border-rose-300 bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300 text-xs gap-1">
+                                                    <Badge
+                                                        variant="outline"
+                                                        className="gap-1 border-rose-300 bg-rose-50 text-xs text-rose-700 dark:bg-rose-950/40 dark:text-rose-300"
+                                                    >
                                                         <ShieldAlert className="h-3 w-3 text-rose-500" />
                                                         No Consent
                                                     </Badge>
                                                 )}
 
                                                 {item.is_hidden && (
-                                                    <Badge variant="secondary" className="text-xs gap-1">
+                                                    <Badge
+                                                        variant="secondary"
+                                                        className="gap-1 text-xs"
+                                                    >
                                                         <EyeOff className="h-3 w-3" />
                                                         Hidden
                                                     </Badge>
@@ -574,73 +694,107 @@ export default function SpaceInbox({ space, testimonials, filters, counts, publi
                                         </div>
 
                                         {/* Rating Stars (if enabled) */}
-                                        {space.rating_enabled && item.rating && (
-                                            <div className="flex items-center gap-1">
-                                                {[1, 2, 3, 4, 5].map((star) => (
-                                                    <Star
-                                                        key={star}
-                                                        className={`h-4 w-4 ${
-                                                            star <= item.rating!
-                                                                ? 'fill-amber-400 text-amber-400'
-                                                                : 'text-slate-200 dark:text-zinc-700'
-                                                        }`}
-                                                    />
-                                                ))}
-                                                <span className="text-xs text-muted-foreground ml-1 font-medium">
-                                                    ({item.rating} / 5)
-                                                </span>
-                                            </div>
-                                        )}
+                                        {space.rating_enabled &&
+                                            item.rating && (
+                                                <div className="flex items-center gap-1">
+                                                    {[1, 2, 3, 4, 5].map(
+                                                        (star) => (
+                                                            <Star
+                                                                key={star}
+                                                                className={`h-4 w-4 ${
+                                                                    star <=
+                                                                    item.rating!
+                                                                        ? 'fill-amber-400 text-amber-400'
+                                                                        : 'text-slate-200 dark:text-zinc-700'
+                                                                }`}
+                                                            />
+                                                        ),
+                                                    )}
+                                                    <span className="ml-1 text-xs font-medium text-muted-foreground">
+                                                        ({item.rating} / 5)
+                                                    </span>
+                                                </div>
+                                            )}
 
                                         {/* Testimonial Text Body */}
-                                        <div className="relative pl-3 border-l-2 border-primary/30">
-                                            <p className="text-sm sm:text-base leading-relaxed text-foreground whitespace-pre-wrap">
+                                        <div className="relative border-l-2 border-primary/30 pl-3">
+                                            <p className="text-sm leading-relaxed whitespace-pre-wrap text-foreground sm:text-base">
                                                 "{item.testimonial}"
                                             </p>
                                         </div>
 
                                         {/* Card Actions Toolbar */}
-                                        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t text-xs">
+                                        <div className="flex flex-wrap items-center justify-between gap-2 border-t pt-2 text-xs">
                                             <div className="flex flex-wrap items-center gap-1.5">
                                                 {/* Favorite Toggle */}
                                                 <Button
-                                                    variant={item.is_favorite ? 'default' : 'outline'}
+                                                    variant={
+                                                        item.is_favorite
+                                                            ? 'default'
+                                                            : 'outline'
+                                                    }
                                                     size="sm"
-                                                    onClick={() => toggleFavorite(item)}
+                                                    onClick={() =>
+                                                        toggleFavorite(item)
+                                                    }
                                                     className="h-8 gap-1.5 text-xs"
                                                 >
-                                                    <Star className={`h-3.5 w-3.5 ${item.is_favorite ? 'fill-current' : 'text-amber-500'}`} />
-                                                    {item.is_favorite ? 'Favorited' : 'Favorite'}
+                                                    <Star
+                                                        className={`h-3.5 w-3.5 ${item.is_favorite ? 'fill-current' : 'text-amber-500'}`}
+                                                    />
+                                                    {item.is_favorite
+                                                        ? 'Favorited'
+                                                        : 'Favorite'}
                                                 </Button>
 
                                                 {/* Wall of Love Toggle */}
                                                 <Button
-                                                    variant={item.is_wall_of_love ? 'default' : 'outline'}
+                                                    variant={
+                                                        item.is_wall_of_love
+                                                            ? 'default'
+                                                            : 'outline'
+                                                    }
                                                     size="sm"
-                                                    onClick={() => toggleWallOfLove(item)}
+                                                    onClick={() =>
+                                                        toggleWallOfLove(item)
+                                                    }
                                                     className={`h-8 gap-1.5 text-xs ${
-                                                        item.is_wall_of_love ? 'bg-rose-600 hover:bg-rose-700 text-white' : ''
+                                                        item.is_wall_of_love
+                                                            ? 'bg-rose-600 text-white hover:bg-rose-700'
+                                                            : ''
                                                     }`}
-                                                    title={!item.consent_given ? 'Respondent did not grant public consent' : undefined}
+                                                    title={
+                                                        !item.consent_given
+                                                            ? 'Respondent did not grant public consent'
+                                                            : undefined
+                                                    }
                                                 >
-                                                    <Heart className={`h-3.5 w-3.5 ${item.is_wall_of_love ? 'fill-current' : 'text-rose-500'}`} />
-                                                    {item.is_wall_of_love ? 'On Wall of Love' : 'Add to Wall of Love'}
+                                                    <Heart
+                                                        className={`h-3.5 w-3.5 ${item.is_wall_of_love ? 'fill-current' : 'text-rose-500'}`}
+                                                    />
+                                                    {item.is_wall_of_love
+                                                        ? 'On Wall of Love'
+                                                        : 'Add to Wall of Love'}
                                                 </Button>
 
                                                 {/* Hide / Unhide Toggle */}
                                                 <Button
                                                     variant="ghost"
                                                     size="sm"
-                                                    onClick={() => toggleHidden(item)}
+                                                    onClick={() =>
+                                                        toggleHidden(item)
+                                                    }
                                                     className="h-8 gap-1.5 text-xs text-muted-foreground hover:text-foreground"
                                                 >
                                                     {item.is_hidden ? (
                                                         <>
-                                                            <Eye className="h-3.5 w-3.5" /> Unhide
+                                                            <Eye className="h-3.5 w-3.5" />{' '}
+                                                            Unhide
                                                         </>
                                                     ) : (
                                                         <>
-                                                            <EyeOff className="h-3.5 w-3.5" /> Hide
+                                                            <EyeOff className="h-3.5 w-3.5" />{' '}
+                                                            Hide
                                                         </>
                                                     )}
                                                 </Button>
@@ -651,20 +805,26 @@ export default function SpaceInbox({ space, testimonials, filters, counts, publi
                                                 <Button
                                                     variant="ghost"
                                                     size="sm"
-                                                    onClick={() => openEditModal(item)}
+                                                    onClick={() =>
+                                                        openEditModal(item)
+                                                    }
                                                     className="h-8 gap-1 text-xs"
                                                 >
-                                                    <Edit3 className="h-3.5 w-3.5" /> Edit
+                                                    <Edit3 className="h-3.5 w-3.5" />{' '}
+                                                    Edit
                                                 </Button>
 
                                                 {/* Delete Button */}
                                                 <Button
                                                     variant="ghost"
                                                     size="sm"
-                                                    onClick={() => handleDelete(item)}
-                                                    className="h-8 gap-1 text-xs text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 hover:bg-red-500/10"
+                                                    onClick={() =>
+                                                        handleDelete(item)
+                                                    }
+                                                    className="h-8 gap-1 text-xs text-red-600 hover:bg-red-500/10 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300"
                                                 >
-                                                    <Trash2 className="h-3.5 w-3.5" /> Delete
+                                                    <Trash2 className="h-3.5 w-3.5" />{' '}
+                                                    Delete
                                                 </Button>
                                             </div>
                                         </div>
@@ -679,16 +839,28 @@ export default function SpaceInbox({ space, testimonials, filters, counts, publi
                                 {testimonials.links.map((link, idx) => (
                                     <Button
                                         key={idx}
-                                        variant={link.active ? 'default' : 'outline'}
+                                        variant={
+                                            link.active ? 'default' : 'outline'
+                                        }
                                         size="sm"
                                         disabled={!link.url}
                                         asChild={Boolean(link.url)}
                                         className="h-8 px-3 text-xs"
                                     >
                                         {link.url ? (
-                                            <Link href={link.url} preserveScroll dangerouslySetInnerHTML={{ __html: link.label }} />
+                                            <Link
+                                                href={link.url}
+                                                preserveScroll
+                                                dangerouslySetInnerHTML={{
+                                                    __html: link.label,
+                                                }}
+                                            />
                                         ) : (
-                                            <span dangerouslySetInnerHTML={{ __html: link.label }} />
+                                            <span
+                                                dangerouslySetInnerHTML={{
+                                                    __html: link.label,
+                                                }}
+                                            />
                                         )}
                                     </Button>
                                 ))}
@@ -699,13 +871,17 @@ export default function SpaceInbox({ space, testimonials, filters, counts, publi
             </div>
 
             {/* Edit Testimonial Dialog */}
-            <Dialog open={editingTestimonial !== null} onOpenChange={(open) => !open && setEditingTestimonial(null)}>
+            <Dialog
+                open={editingTestimonial !== null}
+                onOpenChange={(open) => !open && setEditingTestimonial(null)}
+            >
                 <DialogContent className="sm:max-w-lg">
                     <form onSubmit={submitEdit}>
                         <DialogHeader>
                             <DialogTitle>Edit Testimonial</DialogTitle>
                             <DialogDescription>
-                                Edit the content or rating for {editingTestimonial?.name}.
+                                Edit the content or rating for{' '}
+                                {editingTestimonial?.name}.
                             </DialogDescription>
                         </DialogHeader>
 
@@ -713,18 +889,23 @@ export default function SpaceInbox({ space, testimonials, filters, counts, publi
                             {/* Star Rating Picker (if space has ratings) */}
                             {space.rating_enabled && (
                                 <div className="space-y-1.5">
-                                    <Label className="text-xs font-semibold">Rating (1 to 5 Stars)</Label>
+                                    <Label className="text-xs font-semibold">
+                                        Rating (1 to 5 Stars)
+                                    </Label>
                                     <div className="flex items-center gap-1">
                                         {[1, 2, 3, 4, 5].map((star) => (
                                             <button
                                                 key={star}
                                                 type="button"
-                                                onClick={() => setEditRating(star)}
+                                                onClick={() =>
+                                                    setEditRating(star)
+                                                }
                                                 className="p-1 focus:outline-hidden"
                                             >
                                                 <Star
                                                     className={`h-6 w-6 ${
-                                                        (editRating ?? 0) >= star
+                                                        (editRating ?? 0) >=
+                                                        star
                                                             ? 'fill-amber-400 text-amber-400'
                                                             : 'text-slate-300 dark:text-zinc-600'
                                                     }`}
@@ -737,19 +918,26 @@ export default function SpaceInbox({ space, testimonials, filters, counts, publi
 
                             {/* Testimonial Textarea */}
                             <div className="space-y-1.5">
-                                <Label htmlFor="edit-testimonial" className="text-xs font-semibold">
+                                <Label
+                                    htmlFor="edit-testimonial"
+                                    className="text-xs font-semibold"
+                                >
                                     Testimonial Text
                                 </Label>
                                 <Textarea
                                     id="edit-testimonial"
                                     value={editText}
-                                    onChange={(e) => setEditText(e.target.value)}
+                                    onChange={(e) =>
+                                        setEditText(e.target.value)
+                                    }
                                     rows={5}
                                     maxLength={5000}
                                     required
                                     className="text-sm leading-relaxed"
                                 />
-                                {editError && <InputError message={editError} />}
+                                {editError && (
+                                    <InputError message={editError} />
+                                )}
                             </div>
                         </div>
 
@@ -763,7 +951,9 @@ export default function SpaceInbox({ space, testimonials, filters, counts, publi
                                 Cancel
                             </Button>
                             <Button type="submit" disabled={isSubmittingEdit}>
-                                {isSubmittingEdit ? 'Saving Changes...' : 'Save Changes'}
+                                {isSubmittingEdit
+                                    ? 'Saving Changes...'
+                                    : 'Save Changes'}
                             </Button>
                         </DialogFooter>
                     </form>

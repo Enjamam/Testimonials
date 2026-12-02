@@ -37,12 +37,15 @@ export default function DeleteUser() {
                     </CardTitle>
                 </div>
                 <CardDescription className="text-muted-foreground/90">
-                    Permanently delete your account and all associated spaces, testimonials, and billing records.
+                    Permanently delete your account and all associated spaces,
+                    testimonials, and billing records.
                 </CardDescription>
             </CardHeader>
             <CardContent>
-                <p className="text-xs text-muted-foreground leading-relaxed">
-                    Once your account is deleted, all resources and respondent submissions are immediately purged. This operation is completely permanent and cannot be undone.
+                <p className="text-xs leading-relaxed text-muted-foreground">
+                    Once your account is deleted, all resources and respondent
+                    submissions are immediately purged. This operation is
+                    completely permanent and cannot be undone.
                 </p>
             </CardContent>
             <CardFooter className="flex items-center justify-between border-t border-red-500/20 bg-red-500/[0.05] px-6 py-3.5">

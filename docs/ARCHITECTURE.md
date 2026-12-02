@@ -150,11 +150,11 @@ Example conceptual structure:
 
 ```json
 {
-  "name": {"enabled": true, "required": true},
-  "email": {"enabled": true, "required": true},
-  "company_name": {"enabled": false, "required": false},
-  "social_url": {"enabled": false, "required": false},
-  "profile_photo": {"enabled": false, "required": false}
+    "name": { "enabled": true, "required": true },
+    "email": { "enabled": true, "required": true },
+    "company_name": { "enabled": false, "required": false },
+    "social_url": { "enabled": false, "required": false },
+    "profile_photo": { "enabled": false, "required": false }
 }
 ```
 

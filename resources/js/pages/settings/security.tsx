@@ -42,7 +42,8 @@ export default function Security(props: Props) {
                         </CardTitle>
                     </div>
                     <CardDescription>
-                        Ensure your account is using a long, random password to stay secure
+                        Ensure your account is using a long, random password to
+                        stay secure
                     </CardDescription>
                 </CardHeader>
 
@@ -82,12 +83,16 @@ export default function Security(props: Props) {
                                         placeholder="Enter current password"
                                         className="h-10"
                                     />
-                                    <InputError message={errors.current_password} />
+                                    <InputError
+                                        message={errors.current_password}
+                                    />
                                 </div>
 
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                                     <div className="grid gap-2">
-                                        <Label htmlFor="password">New password</Label>
+                                        <Label htmlFor="password">
+                                            New password
+                                        </Label>
                                         <PasswordInput
                                             id="password"
                                             ref={passwordInput}
@@ -112,14 +117,19 @@ export default function Security(props: Props) {
                                             passwordrules={props.passwordRules}
                                             className="h-10"
                                         />
-                                        <InputError message={errors.password_confirmation} />
+                                        <InputError
+                                            message={
+                                                errors.password_confirmation
+                                            }
+                                        />
                                     </div>
                                 </div>
                             </CardContent>
 
                             <CardFooter className="flex items-center justify-between border-t border-border/50 bg-muted/15 px-6 py-4">
                                 <span className="text-xs text-muted-foreground">
-                                    Requires your current password to confirm changes.
+                                    Requires your current password to confirm
+                                    changes.
                                 </span>
                                 <Button
                                     disabled={processing}

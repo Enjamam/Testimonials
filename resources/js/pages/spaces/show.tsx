@@ -10,14 +10,19 @@ import {
     MessageSquare,
     QrCode,
     Settings,
-    Star,
     Trash2,
 } from 'lucide-react';
 import React, { useState } from 'react';
 import QrCodeDialog from '@/components/qr-code-dialog';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+    Card,
+    CardContent,
+    CardDescription,
+    CardHeader,
+    CardTitle,
+} from '@/components/ui/card';
 import AppLayout from '@/layouts/app-layout';
 import type { BreadcrumbItem } from '@/types';
 
@@ -56,7 +61,11 @@ export default function SpaceShow({ space, publicUrl }: Props) {
     };
 
     const handleDelete = () => {
-        if (confirm(`Are you sure you want to delete "${space.name}"? This action will permanently delete all associated testimonials and embed settings.`)) {
+        if (
+            confirm(
+                `Are you sure you want to delete "${space.name}"? This action will permanently delete all associated testimonials and embed settings.`,
+            )
+        ) {
             router.delete(`/spaces/${space.id}`);
         }
     };
@@ -87,17 +96,27 @@ export default function SpaceShow({ space, publicUrl }: Props) {
                         </Button>
                         <div>
                             <div className="flex items-center gap-2">
-                                <h1 className="text-2xl font-bold tracking-tight">{space.name}</h1>
-                                <Badge variant="outline" className="capitalize text-xs">
+                                <h1 className="text-2xl font-bold tracking-tight">
+                                    {space.name}
+                                </h1>
+                                <Badge
+                                    variant="outline"
+                                    className="text-xs capitalize"
+                                >
                                     {space.theme.replace('-', ' ')}
                                 </Badge>
                                 {space.rating_enabled && (
-                                    <Badge variant="secondary" className="text-xs">
+                                    <Badge
+                                        variant="secondary"
+                                        className="text-xs"
+                                    >
                                         ★ Rating Active
                                     </Badge>
                                 )}
                             </div>
-                            <p className="text-muted-foreground mt-0.5 text-sm">{space.title}</p>
+                            <p className="mt-0.5 text-sm text-muted-foreground">
+                                {space.title}
+                            </p>
                         </div>
                     </div>
 
@@ -109,7 +128,11 @@ export default function SpaceShow({ space, publicUrl }: Props) {
                             </Link>
                         </Button>
 
-                        <Button variant="destructive" size="sm" onClick={handleDelete}>
+                        <Button
+                            variant="destructive"
+                            size="sm"
+                            onClick={handleDelete}
+                        >
                             <Trash2 className="mr-1.5 h-3.5 w-3.5" />
                             Delete
                         </Button>
@@ -117,24 +140,32 @@ export default function SpaceShow({ space, publicUrl }: Props) {
                 </div>
 
                 {/* Public Link Card */}
-                <Card className="bg-primary/5 border-primary/20">
-                    <CardContent className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4">
+                <Card className="border-primary/20 bg-primary/5">
+                    <CardContent className="flex flex-col justify-between gap-4 p-4 sm:flex-row sm:items-center">
                         <div className="space-y-0.5">
-                            <span className="text-xs font-semibold uppercase text-primary tracking-wider">
+                            <span className="text-xs font-semibold tracking-wider text-primary uppercase">
                                 Public Collection Page
                             </span>
-                            <div className="font-mono text-sm text-foreground truncate max-w-lg">
+                            <div className="max-w-lg truncate font-mono text-sm text-foreground">
                                 {publicUrl}
                             </div>
                         </div>
 
                         <div className="flex items-center gap-2">
-                            <Button size="sm" variant="outline" onClick={() => setQrOpen(true)}>
+                            <Button
+                                size="sm"
+                                variant="outline"
+                                onClick={() => setQrOpen(true)}
+                            >
                                 <QrCode className="mr-1.5 h-3.5 w-3.5" />
                                 QR Code
                             </Button>
 
-                            <Button size="sm" variant={copied ? 'default' : 'secondary'} onClick={handleCopy}>
+                            <Button
+                                size="sm"
+                                variant={copied ? 'default' : 'secondary'}
+                                onClick={handleCopy}
+                            >
                                 {copied ? (
                                     <>
                                         <Check className="mr-1.5 h-3.5 w-3.5" />
@@ -149,7 +180,11 @@ export default function SpaceShow({ space, publicUrl }: Props) {
                             </Button>
 
                             <Button size="sm" asChild>
-                                <a href={publicUrl} target="_blank" rel="noopener noreferrer">
+                                <a
+                                    href={publicUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
                                     <ExternalLink className="mr-1.5 h-3.5 w-3.5" />
                                     Visit
                                 </a>
@@ -169,36 +204,52 @@ export default function SpaceShow({ space, publicUrl }: Props) {
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     <Card>
                         <CardHeader className="flex flex-row items-center justify-between pb-2">
-                            <CardTitle className="text-sm font-medium">Total Testimonials</CardTitle>
+                            <CardTitle className="text-sm font-medium">
+                                Total Testimonials
+                            </CardTitle>
                             <MessageSquare className="h-4 w-4 text-muted-foreground" />
                         </CardHeader>
                         <CardContent>
-                            <div className="text-2xl font-bold">{space.testimonials_count}</div>
-                            <p className="text-muted-foreground text-xs">Total customer submissions</p>
+                            <div className="text-2xl font-bold">
+                                {space.testimonials_count}
+                            </div>
+                            <p className="text-xs text-muted-foreground">
+                                Total customer submissions
+                            </p>
                         </CardContent>
                     </Card>
 
                     <Card>
                         <CardHeader className="flex flex-row items-center justify-between pb-2">
-                            <CardTitle className="text-sm font-medium">Wall of Love</CardTitle>
+                            <CardTitle className="text-sm font-medium">
+                                Wall of Love
+                            </CardTitle>
                             <Heart className="h-4 w-4 text-rose-500" />
                         </CardHeader>
                         <CardContent>
-                            <div className="text-2xl font-bold">{space.wall_of_love_count ?? 0}</div>
-                            <p className="text-muted-foreground text-xs">Published public testimonials</p>
+                            <div className="text-2xl font-bold">
+                                {space.wall_of_love_count ?? 0}
+                            </div>
+                            <p className="text-xs text-muted-foreground">
+                                Published public testimonials
+                            </p>
                         </CardContent>
                     </Card>
 
                     <Card>
                         <CardHeader className="flex flex-row items-center justify-between pb-2">
-                            <CardTitle className="text-sm font-medium">Collection URL</CardTitle>
+                            <CardTitle className="text-sm font-medium">
+                                Collection URL
+                            </CardTitle>
                             <ExternalLink className="h-4 w-4 text-muted-foreground" />
                         </CardHeader>
                         <CardContent>
-                            <div className="text-2xl font-bold font-mono text-base truncate">
+                            <div className="truncate font-mono text-2xl text-base font-bold">
                                 /s/{space.slug || space.public_id}
                             </div>
-                            <p className="text-muted-foreground text-xs">Direct public collection link</p>
+                            <p className="text-xs text-muted-foreground">
+                                Direct public collection link
+                            </p>
                         </CardContent>
                     </Card>
                 </div>
@@ -209,14 +260,22 @@ export default function SpaceShow({ space, publicUrl }: Props) {
                         <CardHeader>
                             <div className="flex items-center gap-2">
                                 <Inbox className="h-5 w-5 text-primary" />
-                                <CardTitle className="text-base">Testimonial Inbox</CardTitle>
+                                <CardTitle className="text-base">
+                                    Testimonial Inbox
+                                </CardTitle>
                             </div>
                             <CardDescription>
-                                Review incoming testimonials, toggle favorites, approve for the Wall of Love, or hide submissions.
+                                Review incoming testimonials, toggle favorites,
+                                approve for the Wall of Love, or hide
+                                submissions.
                             </CardDescription>
                         </CardHeader>
                         <CardContent className="pt-0">
-                            <Button variant="secondary" className="w-full" asChild>
+                            <Button
+                                variant="secondary"
+                                className="w-full"
+                                asChild
+                            >
                                 <Link href={`/spaces/${space.id}/inbox`}>
                                     Open Inbox ({space.testimonials_count})
                                 </Link>
@@ -228,14 +287,21 @@ export default function SpaceShow({ space, publicUrl }: Props) {
                         <CardHeader>
                             <div className="flex items-center gap-2">
                                 <Code2 className="h-5 w-5 text-primary" />
-                                <CardTitle className="text-base">Embed Builder</CardTitle>
+                                <CardTitle className="text-base">
+                                    Embed Builder
+                                </CardTitle>
                             </div>
                             <CardDescription>
-                                Configure Masonry or Carousel widgets, customize colors, and grab copyable HTML embed codes.
+                                Configure Masonry or Carousel widgets, customize
+                                colors, and grab copyable HTML embed codes.
                             </CardDescription>
                         </CardHeader>
                         <CardContent className="pt-0">
-                            <Button variant="secondary" className="w-full" asChild>
+                            <Button
+                                variant="secondary"
+                                className="w-full"
+                                asChild
+                            >
                                 <Link href={`/spaces/${space.id}/embed`}>
                                     Configure Embeds
                                 </Link>
