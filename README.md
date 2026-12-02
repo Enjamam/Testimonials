@@ -15,8 +15,8 @@ Watch the application in action through our screen recordings demonstrating the 
 
 ### ⚡ 1. Short Screen Recording (2–5 Minutes) — *Course Submission Requirement*
 
-- 🔗 **Direct Video Link**: [▶️ **Watch Quick Walkthrough Video (5m 03s)**](https://github.com/Enjamam/Testimonials/blob/main/docs/Testimonials%20Project-Short.webm)
-- 📁 **Repository File**: [`docs/Testimonials Project-Short.webm`](docs/Testimonials%20Project-Short.webm) &bull; **Duration**: `5 min 03 sec` &bull; **Size**: `87.7 MB`
+- 🔗 **Direct Video Link**: [▶️ **Watch Quick Walkthrough Video (5m 03s)**](https://github.com/Enjamam/Testimonials/blob/main/docs/Testimonials%20Project-Short.mp4)
+- 📁 **Repository File**: [`docs/Testimonials Project-Short.mp4`](docs/Testimonials%20Project-Short.mp4) &bull; **Duration**: `5 min 03 sec` &bull; **Size**: `47.2 MB`
 
 **Features Demonstrated in the Short Walkthrough:**
 1. **Space Creation & Branded URLs**: Creating a testimonial collection space with custom guiding prompts and instant human-friendly URLs (`/s/cloudscale-devops`).
@@ -394,7 +394,7 @@ php artisan wayfinder:generate
 │   ├── migrations/            # Database schema & Cashier migration tables
 │   └── seeders/               # DatabaseSeeder with realistic sample data
 ├── docs/
-│   ├── Testimonials Project-Short.webm  # Short walkthrough recording (5 min 03 sec)
+│   ├── Testimonials Project-Short.mp4   # Short walkthrough recording (5 min 03 sec)
 │   ├── Testimonials Project.mp4         # Full feature walkthrough (15 min 03 sec)
 │   ├── reflection.docx                  # Project reflection (DOCX format)
 │   ├── reflection.pdf                   # Project reflection (PDF format)
@@ -446,9 +446,9 @@ php artisan wayfinder:generate
 | **How to Run the Project** | Complete setup guide, prerequisites, commands & credentials | [`README.md#how-to-run-the-application`](#how-to-run-the-application) |
 | **Feature Completion Matrix** | All 12 phases completed vs. explicit out-of-scope boundaries | [`README.md#feature-completion-status`](#feature-completion-status) & [`docs/IMPLEMENTATION_STATUS.md`](docs/IMPLEMENTATION_STATUS.md) |
 | **Agentic AI Tooling** | Matrix of subagents, skills, hooks, and MCP servers used | [`README.md#agentic-ai-tooling-architecture--usage`](#agentic-ai-tooling-architecture--usage) & [`docs/AGENTIC_WORKFLOW.md`](docs/AGENTIC_WORKFLOW.md) |
-| **Screen Recording (2–5 min)**| Short video walkthrough showing the working application | [`docs/Testimonials Project-Short.webm`](docs/Testimonials%20Project-Short.webm) (5 min 03 sec) |
+| **Screen Recording (2–5 min)**| Short video walkthrough showing the working application | [`docs/Testimonials Project-Short.mp4`](docs/Testimonials%20Project-Short.mp4) (5 min 03 sec) |
 | **Full Video Walkthrough** | Comprehensive walkthrough covering all features & flows | [`docs/Testimonials Project.mp4`](docs/Testimonials%20Project.mp4) (15 min 03 sec) |
-| **Short Reflection (200–300 words)** | 210-word reflection answering all 3 evaluation questions | Documented in [`reflection.docx`](reflection.docx) and [`reflection.pdf`](reflection.pdf) |
+| **Short Reflection (200–300 words)** | 242-word reflection answering all 3 evaluation questions | Documented in [`reflection.docx`](reflection.docx) and [`reflection.pdf`](reflection.pdf) |
 
 ---
 

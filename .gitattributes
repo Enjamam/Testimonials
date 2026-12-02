@@ -4,8 +4,8 @@
 *.html diff=html
 *.md diff=markdown
 *.php diff=php
-CHANGELOG.md export-ignore
-README.md export-ignore
-.github/workflows/browser-tests.yml export-ignore
-docs/*.mp4 filter=lfs diff=lfs merge=lfs -text
-docs/*.webm filter=lfs diff=lfs merge=lfs -text
+*.mp4 binary
+*.webm binary
+*.png binary
+*.pdf binary
+*.docx binary

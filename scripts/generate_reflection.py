@@ -132,7 +132,7 @@ def create_docx(filepath):
         ("How to Run the Project", "Documented in README.md (Prerequisites, migrations, db:seed, composer run dev)"),
         ("Feature Completion Matrix", "Documented in README.md and docs/IMPLEMENTATION_STATUS.md (All 12 phases verified)"),
         ("Agentic AI Tooling", "Documented in README.md & docs/AGENTIC_WORKFLOW.md (Subagents, Skills, Hooks, MCP tooling)"),
-        ("Screen Recording (2–5 min)", "docs/Testimonials Project-Short.webm (Duration: 5 min 03 sec, short app walkthrough)"),
+        ("Screen Recording (2–5 min)", "docs/Testimonials Project-Short.mp4 (Duration: 5 min 03 sec, short app walkthrough)"),
         ("Full Video Walkthrough", "docs/Testimonials Project.mp4 (Duration: 15 min 03 sec, comprehensive feature demo)"),
         ("Project Reflection", "Included in reflection.docx and reflection.pdf (Word Count: 242 words)"),
     ]
@@ -351,7 +351,7 @@ def create_pdf(html_path, pdf_path):
             </tr>
             <tr>
                 <td><strong>Screen Recording (2–5 min)</strong></td>
-                <td><code>docs/Testimonials Project-Short.webm</code> (Duration: 5 min 03 sec, short app walkthrough)</td>
+                <td><code>docs/Testimonials Project-Short.mp4</code> (Duration: 5 min 03 sec, short app walkthrough)</td>
             </tr>
             <tr>
                 <td><strong>Full Video Walkthrough</strong></td>
